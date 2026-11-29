@@ -1,0 +1,3 @@
+# Ignore Django template files so Prettier does not break template tags
+templates/**/*.html
+

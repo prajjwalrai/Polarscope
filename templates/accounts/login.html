@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign In — Integrated Polar Science{% endblock %}
+
+{% block extra_head %}
+<style>
+  .polar-auth-canvas {
+    background-image: linear-gradient(180deg, rgba(6, 17, 36, 0.72) 0%, rgba(8, 25, 52, 0.65) 50%, rgba(6, 17, 36, 0.82) 100%),
+                      url('{% static "images/Aurora Over Glacial Seas.webp" %}'),
+                      url('{% static "images/Aurora Over Glacial Seas.png" %}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Luminous Polar Glassmorphism Card */
+  .polar-auth-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 45px -10px rgba(0, 15, 40, 0.35), 0 0 1px 1px rgba(255, 255, 255, 0.6);
+  }
+  
+  :is(html.dark, .dark) .polar-auth-card {
+    background: rgba(8, 22, 43, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 216, 246, 0.28);
+    box-shadow: 0 25px 50px -12px rgba(2, 8, 20, 0.75), 0 0 20px rgba(0, 216, 246, 0.12);
+  }
+
+  /* Form Labels */
+  .polar-auth-label {
+    color: #0f172a;
+    font-weight: 600;
+  }
+  :is(html.dark, .dark) .polar-auth-label {
+    color: #f0f9ff;
+    font-weight: 600;
+  }
+
+  /* Form Inputs: Light Mode crisp white with dark text; Dark Mode deep translucent navy with cyan border */
+  .polar-auth-input {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .polar-auth-input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+    outline: none !important;
+  }
+  :is(html.dark, .dark) .polar-auth-input {
+    background-color: rgba(4, 12, 26, 0.85) !important;
+    color: #f0f9ff !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  }
+  :is(html.dark, .dark) .polar-auth-input:focus {
+    border-color: #00d8f6 !important;
+    box-shadow: 0 0 0 3px rgba(0, 216, 246, 0.25) !important;
+  }
+
+  /* Subtitle text inside card */
+  .polar-auth-muted {
+    color: #475569;
+  }
+  :is(html.dark, .dark) .polar-auth-muted {
+    color: #94a3b8;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="polar-auth-canvas min-h-[calc(100vh-4rem-14rem)] flex items-center justify-center py-12 md:py-16 px-4 sm:px-6">
+  
+  <div class="w-full max-w-md mx-auto relative z-10">
+    
+    <!-- Branding Header above card -->
+    <div class="text-center mb-6">
+      <div class="inline-block p-3 rounded-2xl backdrop-blur-md bg-slate-900/60 border border-white/20 shadow-xl mb-3.5">
+        {% include "components/brand_logo.html" with brand_size="large" brand_theme="auth" %}
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight drop-shadow-md">Sign in to your account</h1>
+      <p class="text-xs sm:text-sm text-slate-100 mt-1 font-medium drop-shadow-sm">Access your saved research datasets, media files, and bookmarks.</p>
+    </div>
+
+    <!-- Glassmorphic Authentication Card -->
+    <div class="polar-auth-card p-6 sm:p-8 rounded-2xl transition-all">
+      {% if prompt_message %}
+      <div class="mb-5 p-3.5 rounded-xl bg-blue-50/95 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 text-xs flex items-start gap-2.5 shadow-sm">
+        <i data-lucide="lock" class="w-4 h-4 mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"></i>
+        <div class="leading-relaxed font-semibold">
+          {{ prompt_message }}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if errors.general %}
+      <div class="mb-5 p-3 rounded-xl bg-red-50/95 dark:bg-red-950/80 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 text-xs flex items-start gap-2 shadow-sm font-medium">
+        <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+        <span>{{ errors.general }}</span>
+      </div>
+      {% endif %}
+
+      <form method="POST" action="{% url 'accounts:login' %}" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next|default:'/' }}">
+
+        <div>
+          <label for="email" class="polar-auth-label block text-xs mb-1.5">Email or Username</label>
+          <input type="text" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="username"
+            class="polar-auth-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+          {% if errors.email %}
+          <p class="form-error mt-1 text-xs text-red-600 dark:text-red-400 font-medium">{{ errors.email }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="password" class="polar-auth-label block text-xs">Password</label>
+          </div>
+          <input type="password" id="password" name="password" required autocomplete="current-password"
+            class="polar-auth-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition">
+          {% if errors.password %}
+          <p class="form-error mt-1 text-xs text-red-600 dark:text-red-400 font-medium">{{ errors.password }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full justify-center py-2.5 text-xs sm:text-sm font-semibold rounded-xl shadow-md hover:shadow-lg transition mt-1 cursor-pointer">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <p class="mt-6 pt-5 border-t border-slate-200/90 dark:border-slate-700/80 text-center text-xs polar-auth-muted font-medium">
+        Don't have an account yet?
+        <a href="{% url 'accounts:register' %}" class="text-blue-600 dark:text-cyan-400 font-semibold hover:underline">Register now</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

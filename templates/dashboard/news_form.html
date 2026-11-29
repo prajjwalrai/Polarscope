@@ -1,0 +1,96 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}{% if editing %}Edit Dispatch{% else %}Post Dispatch{% endif %} — Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-3xl space-y-6">
+  <div class="flex items-center space-x-2 text-xs font-mono text-teal">
+    <a href="{% url 'dashboard:news_list' %}" class="hover:underline">&larr; Back to Dispatches</a>
+  </div>
+
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">{% if editing %}Edit Dispatch Bulletin{% else %}Publish Expedition Dispatch{% endif %}</h2>
+    <p class="text-xs text-muted mt-0.5">Post operational dispatches, research announcements, or event notifications.</p>
+  </div>
+
+  {% if errors %}
+  <div class="flash flash-error">
+    {% for field, err in errors.items %}
+    <div><strong>{{ field }}:</strong> {{ err }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="form-label">Dispatch Headline *</label>
+      <input type="text" name="title" value="{{ item.title|default:'' }}" required
+        class="form-input"
+        placeholder="e.g. Research Vessel Kronprins Haakon Completes Fram Strait Transect">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Dispatch Type</label>
+        <select name="news_type" class="form-input form-select">
+          <option value="announcement" {% if item.news_type == 'announcement' %}selected{% endif %}>Announcement</option>
+          <option value="press_release" {% if item.news_type == 'press_release' %}selected{% endif %}>Press Release</option>
+          <option value="expedition_update" {% if item.news_type == 'expedition_update' %}selected{% endif %}>Expedition Field Update</option>
+          <option value="event" {% if item.news_type == 'event' %}selected{% endif %}>Event Notification</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label">Source / Field Station</label>
+        <input type="text" name="source" value="{{ item.source|default:'' }}"
+          class="form-input"
+          placeholder="e.g. Ny-Ålesund Research Station">
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Summary / Lead Paragraph</label>
+      <textarea name="summary" rows="3"
+        class="form-input"
+        placeholder="Key takeaways or summary for headline feeds...">{{ item.summary|default:'' }}</textarea>
+    </div>
+
+    <div>
+      <label class="form-label">Full Dispatch Text</label>
+      <textarea name="body" rows="8"
+        class="form-input font-serif leading-relaxed"
+        placeholder="Detailed field report...">{{ item.body|default:'' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Featured Photo</label>
+        <input type="file" name="image"
+          class="form-input text-xs file:mr-3 file:py-1 file:px-2 file:rounded file:border file:border-border file:text-xs file:bg-cream file:text-ink">
+        {% if item.image_path %}
+        <p class="text-2xs text-muted mt-1 font-mono">Current image: {{ item.image_path }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label class="form-label">Status</label>
+        <select name="status" class="form-input form-select">
+          <option value="published" {% if item.status == 'published' %}selected{% endif %}>Published</option>
+          <option value="draft" {% if item.status == 'draft' %}selected{% endif %}>Draft</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-border flex items-center space-x-3">
+      <button type="submit" class="btn btn-primary">
+        {% if editing %}Update Dispatch{% else %}Broadcast Dispatch{% endif %}
+      </button>
+      <a href="{% url 'dashboard:news_list' %}" class="btn btn-outline">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

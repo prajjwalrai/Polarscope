@@ -1,0 +1,79 @@
+{% if brand_size == "large" %}
+<div class="inline-flex items-center gap-3" aria-label="PolarScope — Integrated Polar Science">
+  <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md shrink-0"
+    style="background-color: #2563eb;">
+    <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Moon circle -->
+      <circle cx="20" cy="12" r="3.5" fill="white" />
+      <!-- Back mountain (larger) -->
+      <path d="M6 38 L22 14 L38 38 Z" fill="white" opacity="0.35" />
+      <!-- Front mountain with blue-accent snow cap -->
+      <path d="M16 38 L30 18 L44 38 Z" fill="white" />
+      <path d="M30 18 L25.5 26 L34.5 26 Z" fill="#60A5FA" />
+      <!-- Snow ridge on front mountain -->
+      <path d="M22 32 L26 28 L29 30.5 L32 28 L36 32" stroke="white" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </svg>
+  </div>
+  <div class="leading-none text-left">
+    <div class="text-2xl font-black tracking-wider">
+      {% if brand_theme == "light_text" or brand_theme == "auth" %}
+      <span class="text-white">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+      {% else %}
+      <span class="text-heading">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+      {% endif %}
+    </div>
+    <div class="mt-1 text-md font-semibold tracking-widest uppercase" {% if brand_theme == 'light_text' or brand_theme == 'auth' %}style="color: #38bdf8 !important;"{% else %}class="text-accent"{% endif %}>
+      Integrated Polar Science
+    </div>
+  </div>
+</div>
+{% elif brand_size == "footer" %}
+<div class="inline-flex items-center gap-2" aria-label="PolarScope — Integrated Polar Science">
+  <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background-color: #2563eb;">
+    <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="20" cy="12" r="3.5" fill="white" />
+      <path d="M6 38 L22 14 L38 38 Z" fill="white" opacity="0.35" />
+      <path d="M16 38 L30 18 L44 38 Z" fill="white" />
+      <path d="M30 18 L25.5 26 L34.5 26 Z" fill="#60A5FA" />
+      <path d="M22 32 L26 28 L29 30.5 L32 28 L36 32" stroke="white" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </svg>
+  </div>
+  <div class="leading-none">
+    <div class="text-sm font-black tracking-wider">
+      <span class="text-heading">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+    </div>
+    <div class="mt-1 font-semibold tracking-wider text-accent uppercase" style="font-size: 0.65rem;">
+      Integrated Polar Science
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="inline-flex items-center gap-2" aria-label="PolarScope — Integrated Polar Science">
+  <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-sm shrink-0"
+    style="background-color: #2563eb;">
+    <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Moon circle -->
+      <circle cx="20" cy="12" r="3.5" fill="white" />
+      <!-- Back mountain (larger, semi-transparent) -->
+      <path d="M6 38 L22 14 L38 38 Z" fill="white" opacity="0.35" />
+      <!-- Front mountain -->
+      <path d="M16 38 L30 18 L44 38 Z" fill="white" />
+      <!-- Blue accent snow cap -->
+      <path d="M30 18 L25.5 26 L34.5 26 Z" fill="#60A5FA" />
+      <!-- Snow ridge -->
+      <path d="M22 32 L26 28 L29 30.5 L32 28 L36 32" stroke="white" stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </svg>
+  </div>
+  <div class="flex flex-col leading-none">
+    <span class="text-base font-black tracking-wider">
+      <span class="text-heading">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+    </span>
+    <span class="mt-1 font-semibold tracking-wider text-accent uppercase" style="font-size: 0.6rem;">
+      Integrated Polar Science
+    </span>
+  </div>
+</div>
+{% endif %}

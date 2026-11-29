@@ -1,0 +1,13 @@
+{
+  "name": "polar-science-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "css:build": "npx @tailwindcss/cli -i ./static/src/css/input.css -o ./static/css/output.css",
+    "css:watch": "npx @tailwindcss/cli -i ./static/src/css/input.css -o ./static/css/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

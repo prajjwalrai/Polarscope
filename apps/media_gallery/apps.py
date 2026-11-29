@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class MediaGalleryConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'apps.media_gallery'
+    label = 'media_gallery'
+    verbose_name = 'Media Gallery'

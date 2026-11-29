@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Bookmarks — Integrated Polar Science{% endblock %}
+
+{% block content %}
+<div class="py-10 md:py-14 px-4 sm:px-6 max-w-content mx-auto">
+  <div class="flex items-center justify-between mb-8 pb-6 border-b border-border">
+    <div>
+      <span class="text-[0.6875rem] font-bold uppercase tracking-wider text-tertiary block mb-1">Personal Research Library</span>
+      <h1 class="text-2xl font-bold text-heading tracking-tight">Saved Bookmarks</h1>
+    </div>
+    <a href="{% url 'repository:list' %}" class="text-xs font-semibold text-accent hover:underline flex items-center gap-1">
+      <span>Browse Repository</span>
+      <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+    </a>
+  </div>
+
+  {% if bookmarks %}
+  <div class="space-y-4">
+    {% for bm in bookmarks %}
+    <article class="card p-5 rounded-2xl hover:border-slate-300 dark:hover:border-slate-700 transition flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="tag tag-blue font-semibold uppercase">{{ bm.target_type }}</span>
+          <span class="text-xs text-tertiary font-mono">{{ bm.created_at|default:"Saved" }}</span>
+        </div>
+        <h3 class="text-base font-bold text-heading leading-snug">
+          {% if bm.target_type == 'resource' %}
+          <a href="{% url 'repository:detail' bm.target.id %}" class="hover:text-accent transition">{{ bm.target.title }}</a>
+          {% elif bm.target_type == 'article' %}
+          <a href="{% url 'outreach:article_detail' bm.target.slug %}" class="hover:text-accent transition">{{ bm.target.title }}</a>
+          {% else %}
+          {{ bm.target.title }}
+          {% endif %}
+        </h3>
+        {% if bm.target.abstract or bm.target.summary %}
+        <p class="text-xs sm:text-sm text-secondary mt-2 line-clamp-2 leading-relaxed">{{ bm.target.abstract|default:bm.target.summary }}</p>
+        {% endif %}
+      </div>
+      <span class="text-xs text-tertiary font-mono shrink-0">{{ bm.target.author|default:"Polar Working Group" }}</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card p-12 text-center rounded-2xl">
+    <i data-lucide="bookmark" class="w-10 h-10 mx-auto text-tertiary mb-3"></i>
+    <h3 class="text-lg font-bold text-heading">Your library is currently empty</h3>
+    <p class="text-xs text-secondary mt-1 max-w-sm mx-auto">Explore the scientific repository or editorial dispatches and click "Save Resource" to bookmark them.</p>
+    <a href="{% url 'repository:list' %}" class="btn btn-primary text-xs mt-4 inline-flex">Browse Repository</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

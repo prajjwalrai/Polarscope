@@ -1,0 +1,65 @@
+<!-- Footer -->
+<footer class="border-t border-border bg-card mt-auto transition-colors">
+  <div class="max-w-wide mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-8">
+      <div class="col-span-2 sm:col-span-1">
+        <a href="/" class="inline-flex items-center gap-2 mb-3 no-underline group hover:opacity-90 transition">
+          {% include "components/brand_logo.html" with brand_size="footer" %}
+        </a>
+        <p class="text-xs text-tertiary leading-relaxed">
+          An integrated platform for polar research, scientific publications, datasets, and expedition documentation.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-tertiary mb-3">Explore</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/explore/" class="text-secondary hover:text-heading transition">Research Topics</a></li>
+          <li><a href="/repository/" class="text-secondary hover:text-heading transition">Repository</a></li>
+          <li><a href="/media-archive/" class="text-secondary hover:text-heading transition">Media Archive</a></li>
+          <li><a href="/news/" class="text-secondary hover:text-heading transition">News & Updates</a></li>
+          <li><a href="/about/" class="text-secondary hover:text-heading transition">About Project</a></li>
+          <li><a href="{% url 'core:contact' %}" class="text-secondary hover:text-heading transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-tertiary mb-3">Resources</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/repository/?type=paper" class="text-secondary hover:text-heading transition">Papers</a></li>
+          <li><a href="/repository/?type=dataset" class="text-secondary hover:text-heading transition">Datasets</a></li>
+          <li><a href="/repository/?type=report" class="text-secondary hover:text-heading transition">Reports</a></li>
+          <li><a href="/repository/?type=field_guide" class="text-secondary hover:text-heading transition">Field Guides</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-tertiary mb-3">Account</h4>
+        <ul class="space-y-2 text-sm">
+          {% if current_user %}
+          <li><a href="/accounts/profile/" class="text-secondary hover:text-heading transition">User Profile</a></li>
+          <li><a href="/accounts/bookmarks/" class="text-secondary hover:text-heading transition">Saved Bookmarks</a></li>
+          {% if current_user.role == 'admin' %}
+          <li><a href="/dashboard/" class="text-secondary hover:text-heading transition">Control Center</a></li>
+          {% endif %}
+          <li><a href="/accounts/logout/" class="text-secondary hover:text-red-500 transition">Sign Out</a></li>
+          {% else %}
+          <li><a href="/accounts/register/" class="text-secondary hover:text-heading transition">Register</a></li>
+          <li><a href="/accounts/login/" class="text-secondary hover:text-heading transition">Sign in</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-tertiary">&copy; 2026 Polar Scope — Integrated Polar Science Outreach Platform</p>
+      <div class="flex items-center gap-4 text-xs text-tertiary">
+        <a href="/about/" class="hover:text-heading transition">About</a>
+        <span>&middot;</span>
+        <a href="{% url 'core:contact' %}" class="hover:text-heading transition">Support</a>
+        <span>&middot;</span>
+        <a href="/repository/" class="hover:text-heading transition">Open Access</a>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,1192 @@
+/* ================================================================
+   Polar Scope — Arctic Research Stylesheet
+   Matches Polar Scope design system with full Light & Dark mode support
+   ================================================================ */
+
+:root {
+  --arc-bg: #ffffff;
+  --arc-card-bg: #ffffff;
+  --arc-card-border: rgba(226, 232, 240, 0.9);
+  --arc-text-heading: #0f172a;
+  --arc-text-body: #475569;
+  --arc-text-muted: #64748b;
+  --arc-text-faint: #94a3b8;
+  --arc-blue: #2563eb;
+  --arc-blue-hover: #1d4ed8;
+  --arc-navy: #0c2340;
+  --arc-navy-hover: #071628;
+  --arc-glance-bg: #f0f6fc;
+  --arc-glance-border: #dce8f6;
+  --arc-cta-bg-start: #e8f2fa;
+  --arc-cta-bg-mid: #edf4fb;
+}
+
+:is(html.dark, .dark) {
+  --arc-bg: #040914;
+  --arc-card-bg: #08162b;
+  --arc-card-border: #142a47;
+  --arc-text-heading: #f0f9ff;
+  --arc-text-body: #8cb0cf;
+  --arc-text-muted: #cce0f0;
+  --arc-text-faint: #5d82a6;
+  --arc-blue: #00d8f6;
+  --arc-blue-hover: #38bdf8;
+  --arc-navy: #0284c7;
+  --arc-navy-hover: #0369a1;
+  --arc-glance-bg: #09182d;
+  --arc-glance-border: #163052;
+  --arc-cta-bg-start: #061427;
+  --arc-cta-bg-mid: #0b203c;
+}
+
+/* Page Outer Container */
+.arctic-page-wrapper {
+  background-color: var(--arc-bg);
+  min-height: calc(100vh - 64px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 1. Hero Banner */
+.arctic-hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  overflow: hidden;
+  background-color: #071c36;
+  background-image: 
+    linear-gradient(90deg, 
+      rgba(6, 26, 51, 0.97) 0%, 
+      rgba(7, 33, 64, 0.92) 28%, 
+      rgba(8, 42, 82, 0.68) 50%, 
+      rgba(8, 42, 82, 0.15) 75%, 
+      rgba(8, 42, 82, 0.0) 100%),
+    url('/static/images/topic-arctic-research.jpg');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .arctic-hero-banner {
+    min-height: 320px;
+    padding: 2.75rem 1.25rem;
+  }
+}
+
+.arctic-hero-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.arctic-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(224, 238, 255, 0.9);
+  text-decoration: none;
+  margin-bottom: 0.75rem;
+  transition: color 0.15s ease;
+}
+
+.arctic-breadcrumb:hover {
+  color: #ffffff;
+}
+
+.arctic-hero-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 2.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 640px) {
+  .arctic-hero-title {
+    font-size: 2.15rem;
+  }
+}
+
+.arctic-gradient-text {
+  background: linear-gradient(135deg, #70b4ff 0%, #a5d0ff 50%, #d4e8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.arctic-hero-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(224, 238, 255, 0.88);
+  max-width: 540px;
+  margin: 0 0 1.75rem 0;
+}
+
+.arctic-hero-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.arctic-hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  color: #0c2340;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: all 0.15s ease;
+}
+
+.arctic-hero-btn-primary:hover {
+  background-color: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.arctic-hero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(6, 26, 51, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.arctic-hero-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Page Content Body Container */
+.arctic-content-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem 1.25rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* 2. About & At a Glance Section */
+.arctic-about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .arctic-about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.arctic-about-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.arctic-about-accent-bar {
+  width: 3.5px;
+  height: 28px;
+  background-color: var(--arc-navy);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.arctic-section-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.arctic-about-text {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--arc-text-body);
+  margin: 0;
+}
+
+/* At a Glance Card */
+.arctic-glance-card {
+  background-color: var(--arc-glance-bg);
+  border: 1px solid var(--arc-glance-border);
+  border-radius: 20px;
+  padding: 1.5rem 1.75rem;
+  box-sizing: border-box;
+}
+
+.arctic-glance-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.arctic-glance-icon {
+  color: var(--arc-blue);
+  flex-shrink: 0;
+}
+
+.arctic-glance-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0;
+}
+
+.arctic-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 1.15rem;
+  column-gap: 1.25rem;
+}
+
+@media (max-width: 500px) {
+  .arctic-glance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-glance-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.arctic-glance-metric-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.arctic-glance-val {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  line-height: 1.2;
+}
+
+.arctic-glance-lbl {
+  font-size: 0.6875rem;
+  color: var(--arc-text-muted);
+  line-height: 1.25;
+  margin-top: 0.15rem;
+}
+
+/* 3. Major Research Areas Section */
+.arctic-areas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+}
+
+.arctic-areas-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--arc-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.15s ease;
+}
+
+.arctic-areas-link:hover {
+  color: var(--arc-blue-hover);
+  text-decoration: underline;
+}
+
+.arctic-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1024px) {
+  .arctic-areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .arctic-areas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-area-card {
+  background-color: var(--arc-card-bg);
+  border: 1px solid var(--arc-card-border);
+  border-radius: 18px;
+  padding: 1.45rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.arctic-area-card:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.arctic-area-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.arctic-area-badge-blue {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+:is(html.dark, .dark) .arctic-area-badge-blue {
+  background-color: rgba(37, 99, 235, 0.18);
+  color: #60a5fa;
+}
+
+.arctic-area-badge-purple {
+  background-color: #faf5ff;
+  color: #9333ea;
+}
+:is(html.dark, .dark) .arctic-area-badge-purple {
+  background-color: rgba(147, 51, 234, 0.18);
+  color: #c084fc;
+}
+
+.arctic-area-badge-green {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+:is(html.dark, .dark) .arctic-area-badge-green {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.arctic-area-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0 0 0.45rem 0;
+  line-height: 1.25;
+}
+
+.arctic-area-desc {
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  color: var(--arc-text-muted);
+  margin: 0;
+}
+
+/* 4. Why Arctic Research Matters Banner */
+.arctic-matters-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #092b4f;
+  background-image: 
+    linear-gradient(90deg, 
+      #092b4f 0%, 
+      #0c3866 38%, 
+      rgba(12, 56, 102, 0.72) 65%, 
+      rgba(12, 56, 102, 0.15) 85%, 
+      rgba(12, 56, 102, 0) 100%),
+    url('/static/images/arctic-matters-clean-2x.png');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  padding: 2.25rem 2.5rem;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 640px) {
+  .arctic-matters-banner {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+.arctic-matters-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .arctic-matters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-matters-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.65rem 0;
+  line-height: 1.2;
+}
+
+@media (max-width: 640px) {
+  .arctic-matters-title {
+    font-size: 1.45rem;
+  }
+}
+
+.arctic-matters-desc {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: rgba(224, 238, 255, 0.88);
+  margin: 0;
+  max-width: 520px;
+}
+
+.arctic-matters-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.arctic-pillar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.25rem 0.65rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.arctic-pillar-item:first-child {
+  border-left: none;
+}
+
+.arctic-pillar-icon {
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 0.65rem;
+}
+
+.arctic-pillar-label {
+  font-size: 0.71875rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+/* 5. Explore Arctic Research Resources CTA Card */
+.arctic-cta-card {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--arc-card-border);
+  background-color: var(--arc-cta-bg-start);
+  background-image: 
+    linear-gradient(90deg, 
+      var(--arc-cta-bg-start) 0%, 
+      var(--arc-cta-bg-mid) 42%, 
+      rgba(237, 244, 251, 0.70) 65%, 
+      rgba(237, 244, 251, 0.10) 85%, 
+      rgba(237, 244, 251, 0) 100%),
+    url('/static/images/arctic-cta-clean-2x.png');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  padding: 2.5rem 2.75rem;
+  box-sizing: border-box;
+}
+
+:is(html.dark, .dark) .arctic-cta-card {
+  background-image: 
+    linear-gradient(90deg, 
+      #091322 0%, 
+      #0d1a2d 42%, 
+      rgba(13, 26, 45, 0.72) 65%, 
+      rgba(13, 26, 45, 0.12) 85%, 
+      rgba(13, 26, 45, 0) 100%),
+    url('/static/images/arctic-cta-clean-2x.png');
+}
+
+@media (max-width: 640px) {
+  .arctic-cta-card {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+.arctic-cta-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.arctic-cta-icon {
+  color: var(--arc-blue);
+  flex-shrink: 0;
+}
+
+.arctic-cta-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0;
+  line-height: 1.25;
+}
+
+@media (max-width: 640px) {
+  .arctic-cta-title {
+    font-size: 1.35rem;
+  }
+}
+
+.arctic-cta-desc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--arc-text-body);
+  margin: 0 0 1.5rem 0;
+  max-width: 520px;
+}
+
+.arctic-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--arc-navy);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  transition: all 0.15s ease;
+}
+
+.arctic-cta-btn:hover {
+  background-color: var(--arc-navy-hover);
+  transform: translateY(-1px);
+}
+
+/* ================================================================
+   6. ARCTIC VITAL SIGNS & CLIMATE TELEMETRY STRIP
+   ================================================================ */
+.arctic-telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: -1.75rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 20;
+}
+
+@media (max-width: 900px) {
+  .arctic-telemetry-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .arctic-telemetry-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-telemetry-card {
+  background: var(--arc-card-bg);
+  border: 1px solid var(--arc-card-border);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.arctic-telemetry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+}
+
+.arctic-telemetry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.arctic-telemetry-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--arc-text-muted);
+}
+
+.arctic-telemetry-badge {
+  font-size: 0.625rem;
+  font-weight: 600;
+  font-family: monospace;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+.arctic-telemetry-val {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  line-height: 1.2;
+}
+
+.arctic-telemetry-sub {
+  font-size: 0.6875rem;
+  color: var(--arc-text-muted);
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+
+/* ================================================================
+   7. FEATURED RESEARCH SECTION (5-COLUMN CARDS)
+   ================================================================ */
+.arctic-featured-section {
+  margin-top: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.arctic-featured-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .arctic-featured-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* Interactive Resource Filter Tabs */
+.arctic-filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 12px;
+  background-color: var(--arc-glance-bg);
+  border: 1px solid var(--arc-glance-border);
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.arctic-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--arc-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.arctic-filter-btn:hover {
+  color: var(--arc-text-heading);
+  background: rgba(255, 255, 255, 0.4);
+}
+:is(html.dark, .dark) .arctic-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.arctic-filter-btn.active {
+  background-color: var(--arc-card-bg);
+  color: var(--arc-text-heading);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+:is(html.dark, .dark) .arctic-filter-btn.active {
+  background-color: #08162b;
+  color: #f0f9ff;
+  border: 1px solid rgba(0, 216, 246, 0.45);
+  box-shadow: 0 0 12px rgba(0, 216, 246, 0.25);
+}
+
+.arctic-filter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.arctic-filter-dot-dataset {
+  background-color: #2563eb;
+}
+.arctic-filter-dot-paper {
+  background-color: #059669;
+}
+.arctic-filter-dot-report {
+  background-color: #d97706;
+}
+.arctic-filter-dot-guide {
+  background-color: #9333ea;
+}
+
+.arctic-res-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1200px) {
+  .arctic-res-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .arctic-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .arctic-res-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-res-card {
+  background: var(--arc-card-bg);
+  border: 1px solid var(--arc-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.arctic-res-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+}
+:is(html.dark, .dark) .arctic-res-card:hover {
+  border-color: rgba(0, 216, 246, 0.45);
+  box-shadow: 0 12px 28px -4px rgba(0, 216, 246, 0.16);
+}
+
+.arctic-res-thumb {
+  display: block;
+  position: relative;
+  height: 130px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0f172a;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.arctic-res-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.arctic-res-card:hover .arctic-res-thumb img,
+.arctic-res-thumb:hover img {
+  transform: scale(1.06);
+}
+
+.arctic-res-body {
+  padding: 1rem 1rem 0.85rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.arctic-res-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.625rem;
+}
+
+.arctic-res-badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+.arctic-res-badge-dataset {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+:is(html.dark, .dark) .arctic-res-badge-dataset {
+  background-color: rgba(0, 180, 216, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(0, 216, 246, 0.35);
+}
+
+.arctic-res-badge-paper {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+:is(html.dark, .dark) .arctic-res-badge-paper {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.arctic-res-badge-report {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+:is(html.dark, .dark) .arctic-res-badge-report {
+  background-color: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.arctic-res-badge-guide {
+  background-color: #faf5ff;
+  color: #7e22ce;
+}
+:is(html.dark, .dark) .arctic-res-badge-guide {
+  background-color: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.arctic-res-date {
+  font-family: monospace;
+  font-size: 0.625rem;
+  color: var(--arc-text-muted);
+}
+
+.arctic-res-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--arc-text-heading);
+  margin: 0 0 0.5rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.arctic-res-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.arctic-res-title a:hover {
+  color: var(--arc-blue);
+}
+
+.arctic-res-summary {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--arc-text-body);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.arctic-res-footer {
+  padding: 0.65rem 1rem 0.85rem 1rem;
+  border-top: 1px solid var(--arc-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  color: var(--arc-text-muted);
+}
+
+.arctic-res-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arctic-res-arrow-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: var(--arc-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+:is(html.dark, .dark) .arctic-res-arrow-btn {
+  background-color: rgba(0, 216, 246, 0.15);
+  color: #00d8f6;
+  border: 1px solid rgba(0, 216, 246, 0.3);
+}
+
+.arctic-res-card:hover .arctic-res-arrow-btn {
+  background: linear-gradient(135deg, #0284c7 0%, #00d8f6 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 216, 246, 0.6);
+}
+
+/* ================================================================
+   8. ARCTIC STATIONS & HIGH-LATITUDE OBSERVATORIES
+   ================================================================ */
+.arctic-stations-section {
+  margin-bottom: 3.5rem;
+}
+
+.arctic-stations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1024px) {
+  .arctic-stations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .arctic-stations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-station-card {
+  background: var(--arc-card-bg);
+  border: 1px solid var(--arc-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.arctic-station-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.arctic-station-img-wrap {
+  position: relative;
+  height: 140px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.arctic-station-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.arctic-station-card:hover .arctic-station-img-wrap img {
+  transform: scale(1.05);
+}
+
+.arctic-station-coords {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(6, 26, 51, 0.82);
+  backdrop-filter: blur(4px);
+  color: #93c5fd;
+  font-family: monospace;
+  font-size: 0.625rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(147, 197, 253, 0.2);
+}
+
+.arctic-station-content {
+  padding: 1.15rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.arctic-station-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0 0 0.35rem 0;
+  line-height: 1.25;
+}
+
+.arctic-station-nation {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--arc-blue);
+  margin-bottom: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.arctic-station-desc {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--arc-text-body);
+  margin: 0 0 0.85rem 0;
+}
+
+.arctic-station-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.arctic-station-tag {
+  font-size: 0.625rem;
+  background: var(--arc-glance-bg);
+  border: 1px solid var(--arc-glance-border);
+  color: var(--arc-text-muted);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+/* ================================================================
+   9. CIRCUMPOLAR OBSERVING INITIATIVES (2x2 GRID)
+   ================================================================ */
+.arctic-initiatives-section {
+  margin-bottom: 3.5rem;
+}
+
+.arctic-initiatives-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .arctic-initiatives-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arctic-init-card {
+  background: var(--arc-card-bg);
+  border: 1px solid var(--arc-card-border);
+  border-radius: 16px;
+  padding: 1.35rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arctic-init-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.arctic-init-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--arc-glance-bg);
+  border: 1px solid var(--arc-glance-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--arc-blue);
+  flex-shrink: 0;
+}
+
+.arctic-init-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--arc-text-heading);
+  margin: 0 0 0.35rem 0;
+}
+
+.arctic-init-text {
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  color: var(--arc-text-body);
+  margin: 0;
+}
+
+

@@ -1,0 +1,14 @@
+<!-- Flash message component
+     Usage: {% include "components/flash_messages.html" %}
+     Expects `flash_messages` list in context with dicts: {type: 'success'|'error'|'info', text: '...'}
+-->
+{% if flash_messages %}
+<div class="space-y-2 mb-6">
+  {% for msg in flash_messages %}
+  <div class="flash flash-{{ msg.type }}" role="alert">
+    <span>{{ msg.text }}</span>
+    <button type="button" class="float-right ml-4 opacity-60 hover:opacity-100 text-lg leading-none" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

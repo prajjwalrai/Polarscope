@@ -1,0 +1,79 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Manage Dispatches — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+    <div>
+      <h2 class="text-xl font-serif text-ink font-medium">Polar Bulletins & Field Dispatches</h2>
+      <p class="text-xs text-muted mt-0.5">Cataloged dispatches: {{ total }} bulletins</p>
+    </div>
+    <a href="{% url 'dashboard:news_create' %}" class="btn btn-primary btn-sm">
+      <i data-lucide="plus" class="w-4 h-4"></i>
+      <span>Post Dispatch</span>
+    </a>
+  </div>
+
+  <!-- Search -->
+  <form method="GET" class="flex flex-col sm:flex-row gap-2 text-xs">
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-3 text-muted"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search dispatches..."
+        class="form-input pl-8 py-2 text-xs">
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+  </form>
+
+  <!-- News Table -->
+  <div class="card overflow-hidden">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Headline</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Published</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n in news_items %}
+        <tr>
+          <td>
+            <a href="{% url 'dashboard:news_edit' n.id %}" class="font-medium text-ink hover:text-teal">{{ n.title }}</a>
+            {% if n.summary %}
+            <p class="text-2xs text-muted mt-0.5 line-clamp-1">{{ n.summary }}</p>
+            {% endif %}
+          </td>
+          <td class="font-mono text-2xs uppercase text-slate">
+            {{ n.news_type|default:"announcement" }}
+          </td>
+          <td>
+            <span class="tag {% if n.status == 'published' %}tag-green{% else %}tag-amber{% endif %}">
+              {{ n.status }}
+            </span>
+          </td>
+          <td class="font-mono text-2xs text-muted">
+            {{ n.published_at|default:n.created_at }}
+          </td>
+          <td class="text-right space-x-2 text-xs">
+            <a href="{% url 'dashboard:news_edit' n.id %}" class="text-teal hover:underline">Edit</a>
+            <form method="POST" action="{% url 'dashboard:news_delete' n.id %}" class="inline" onsubmit="return confirm('Delete this dispatch permanently?');">
+              {% csrf_token %}
+              <button type="submit" class="text-red hover:underline cursor-pointer">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="py-8 text-center text-muted font-mono">No bulletins published yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with current_page=current_page total_pages=total_pages base_url=request.path query_params=request.GET %}
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Manage Categories — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">Research Categories & Disciplines</h2>
+    <p class="text-xs text-muted mt-0.5">Organize scientific papers, media assets, and articles into research taxonomy.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- Category Creation Form -->
+    <div class="card p-5">
+      <h3 class="text-base font-serif text-ink font-medium mb-3">Add Research Discipline</h3>
+      <form method="POST" class="space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create">
+
+        <div>
+          <label class="form-label">Discipline Name *</label>
+          <input type="text" name="name" required placeholder="e.g. Paleoclimatology"
+            class="form-input">
+        </div>
+
+        <div>
+          <label class="form-label">Slug Identifier</label>
+          <input type="text" name="slug" placeholder="e.g. paleoclimatology"
+            class="form-input font-mono text-xs">
+        </div>
+
+        <div>
+          <label class="form-label">Description</label>
+          <textarea name="description" rows="3" placeholder="Discipline scope..."
+            class="form-input"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full justify-center">
+          Save Category
+        </button>
+      </form>
+    </div>
+
+    <!-- Existing Categories List -->
+    <div class="md:col-span-2">
+      <div class="card overflow-hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Slug</th>
+              <th class="text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+            <tr>
+              <td>
+                <span class="font-medium text-ink text-sm">{{ cat.name }}</span>
+                {% if cat.description %}
+                <p class="text-2xs text-muted mt-0.5 line-clamp-1">{{ cat.description }}</p>
+                {% endif %}
+              </td>
+              <td class="font-mono text-2xs text-slate">
+                {{ cat.slug }}
+              </td>
+              <td class="text-right text-xs">
+                <form method="POST" class="inline" onsubmit="return confirm('Remove this category?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="category_id" value="{{ cat.id }}">
+                  <button type="submit" class="text-red hover:underline cursor-pointer">Remove</button>
+                </form>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="py-8 text-center text-muted font-mono">No categories established yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,719 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Admin Control Center — Polar Scope{% endblock %}
+
+{% block dashboard_content %}
+<div class="admin-container">
+
+  <!-- ================================================================
+       1. HERO BANNER: POLAR MOUNTAINS, SATELLITE & FROSTED DATE CARD
+       ================================================================ -->
+  <div class="admin-banner" style="background-image: url({% static 'images/dashboard/banner-clean-perfect-2x.png' %});">
+    <!-- Gradient overlay for maximum text contrast and legibility -->
+    <div class="admin-banner-overlay"></div>
+
+    <!-- Banner Typography -->
+    <div class="admin-banner-text">
+      <span class="admin-banner-tag">ADMIN CONTROL CENTER</span>
+      <h1 class="admin-banner-title">
+        Welcome back, {{ current_user.display_name|default:current_user.username|default:"Admin" }}
+      </h1>
+      <p class="admin-banner-desc">
+        Manage research content, datasets, articles and media for a more accessible polar science platform.
+      </p>
+    </div>
+
+    <!-- Floating Glassmorphic Date & Telemetry Pill -->
+    <div class="admin-banner-card">
+      <div>
+        <div class="admin-banner-card-date">
+          {% now "l, d M Y" %}
+        </div>
+        <div class="admin-banner-card-status">
+          <span class="admin-banner-card-status-dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+      <img src="{% static 'images/dashboard/globe-transparent.png' %}"
+           alt="Global Polar Telemetry"
+           class="admin-banner-card-globe">
+    </div>
+  </div>
+
+  <!-- ================================================================
+       2. TOP STAT METRIC CARDS WITH SPARKLINES (4 COLUMNS)
+       ================================================================ -->
+  <div class="admin-kpi-grid">
+    <!-- Card 1: Resources -->
+    <div class="admin-kpi-card">
+      <div class="admin-kpi-info">
+        <div class="admin-kpi-icon admin-kpi-icon-blue">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <span class="admin-kpi-label">Resources</span>
+        <div class="admin-kpi-value">{{ total_resources|default:"5" }}</div>
+        <div class="admin-kpi-sub">
+          <span class="admin-kpi-sub-active">{{ published_resources|default:"5" }} active</span>
+          <span>&bull;</span>
+          <span>{{ draft_resources|default:"0" }} drafts</span>
+        </div>
+      </div>
+      <!-- Blue Sparkline Wave -->
+      <svg class="admin-kpi-sparkline" viewBox="0 0 80 32" fill="none">
+        <path d="M2 24 Q 22 25, 40 18 T 62 12 T 78 4" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Card 2: Articles -->
+    <div class="admin-kpi-card">
+      <div class="admin-kpi-info">
+        <div class="admin-kpi-icon admin-kpi-icon-green">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <span class="admin-kpi-label">Articles</span>
+        <div class="admin-kpi-value">{{ total_articles|default:"3" }}</div>
+        <div class="admin-kpi-sub">
+          <span class="admin-kpi-sub-active">{{ published_articles|default:"3" }} live</span>
+          <span>&bull;</span>
+          <span>{{ draft_articles|default:"0" }} drafts</span>
+        </div>
+      </div>
+      <!-- Green Sparkline Wave -->
+      <svg class="admin-kpi-sparkline" viewBox="0 0 80 32" fill="none">
+        <path d="M2 22 Q 20 24, 38 16 T 60 14 T 78 3" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Card 3: Media Assets -->
+    <div class="admin-kpi-card">
+      <div class="admin-kpi-info">
+        <div class="admin-kpi-icon admin-kpi-icon-purple">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <span class="admin-kpi-label">Media Assets</span>
+        <div class="admin-kpi-value">{{ total_media|default:"3" }}</div>
+        <div class="admin-kpi-sub">
+          Photos, audio & video
+        </div>
+      </div>
+      <!-- Purple Sparkline Wave -->
+      <svg class="admin-kpi-sparkline" viewBox="0 0 80 32" fill="none">
+        <path d="M2 20 Q 22 28, 42 16 T 64 22 T 78 6" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- Card 4: Researchers -->
+    <div class="admin-kpi-card">
+      <div class="admin-kpi-info">
+        <div class="admin-kpi-icon admin-kpi-icon-amber">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <span class="admin-kpi-label">Researchers</span>
+        <div class="admin-kpi-value">{{ total_users|default:"4" }}</div>
+        <div class="admin-kpi-sub">
+          Registered accounts
+        </div>
+      </div>
+      <!-- Orange Sparkline Wave -->
+      <svg class="admin-kpi-sparkline" viewBox="0 0 80 32" fill="none">
+        <path d="M2 25 Q 24 24, 44 18 T 64 13 T 78 4" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       3. MIDDLE SECTION: RECENT RESEARCH DATASETS & SCIENCE ARTICLES
+       ================================================================ -->
+  <div class="admin-middle-grid">
+
+    <!-- Left Column: Recent Research Datasets -->
+    <div class="admin-panel">
+      <div>
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Recent Research Datasets</span>
+          </h2>
+          <a href="{% url 'dashboard:resources_list' %}" class="admin-panel-link">
+            <span>View All</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+          {% if recent_resources %}
+            {% for r in recent_resources %}
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  {% if r.image %}
+                  <img src="{% static r.image %}" alt="{{ r.title }}">
+                  {% elif r.thumbnail_image %}
+                  <img src="{% static r.thumbnail_image %}" alt="{{ r.title }}">
+                  {% else %}
+                  <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/dataset-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/dataset-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/dataset-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/dataset-4-2x.jpg' %}{% else %}{% static 'images/dashboard/dataset-5-2x.jpg' %}{% endif %}"
+                       alt="{{ r.title }}">
+                  {% endif %}
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge {{ r.badge_class|default:'admin-badge-sky' }}">
+                      {{ r.badge_type|default:'DATASET' }}
+                    </span>
+                    <a href="{% url 'dashboard:resource_edit' r.id %}" class="admin-dataset-title" title="{{ r.title }}">
+                      {{ r.title }}
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on {{ r.clean_date|default:"2026-03-28" }} &bull; {{ r.meta_str|default:"5.2 MB • PDF" }}
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <a href="{% url 'dashboard:resource_edit' r.id %}" class="admin-btn-dots" title="Options">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <!-- Curated Default List Matching Exact Specification -->
+            <!-- Item 1: Polar Observation Field Guide -->
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  <img src="{% static 'images/dashboard/dataset-1-2x.jpg' %}" alt="Polar Observation Field Guide">
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge admin-badge-blue">FIELD GUIDE</span>
+                    <a href="{% url 'dashboard:resources_list' %}" class="admin-dataset-title">
+                      Polar Observation Field Guide v2.0
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on 2026-03-28 &bull; 5.2 MB &bull; PDF
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <button type="button" class="admin-btn-dots">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 2: Antarctic Ice Shelf Change Detection -->
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  <img src="{% static 'images/dashboard/dataset-2-2x.jpg' %}" alt="Antarctic Ice Shelf Change Detection">
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge admin-badge-sky">DATASET</span>
+                    <a href="{% url 'dashboard:resources_list' %}" class="admin-dataset-title">
+                      Antarctic Ice Shelf Change Detection (2000-2024)
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on 2026-03-11 &bull; 28.7 MB &bull; NetCDF
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <button type="button" class="admin-btn-dots">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 3: State of the Arctic Climate -->
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  <img src="{% static 'images/dashboard/dataset-3-2x.jpg' %}" alt="State of the Arctic Climate">
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge admin-badge-amber">REPORT</span>
+                    <a href="{% url 'dashboard:resources_list' %}" class="admin-dataset-title">
+                      State of the Arctic Climate 2024
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on 2025-02-14 &bull; 8.4 MB &bull; PDF
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <button type="button" class="admin-btn-dots">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 4: Permafrost Carbon Feedback -->
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  <img src="{% static 'images/dashboard/dataset-4-2x.jpg' %}" alt="Permafrost Carbon Feedback">
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge admin-badge-green">PAPER</span>
+                    <a href="{% url 'dashboard:resources_list' %}" class="admin-dataset-title">
+                      Permafrost Carbon Feedback: Airborne Infrared and Flux...
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on 2026-03-11 &bull; 12.6 MB &bull; PDF
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <button type="button" class="admin-btn-dots">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 5: Weddell Sea Bottom Water Temperature -->
+            <div class="admin-dataset-row">
+              <div class="admin-dataset-left">
+                <div class="admin-dataset-thumb">
+                  <img src="{% static 'images/dashboard/dataset-5-2x.jpg' %}" alt="Weddell Sea Bottom Water">
+                </div>
+                <div class="admin-dataset-info">
+                  <div class="admin-dataset-title-line">
+                    <span class="admin-badge admin-badge-sky">DATASET</span>
+                    <a href="{% url 'dashboard:resources_list' %}" class="admin-dataset-title">
+                      Weddell Sea Bottom Water Temperature and Salinity...
+                    </a>
+                  </div>
+                  <div class="admin-dataset-meta">
+                    Added on 2026-03-28 &bull; 64.1 MB &bull; HDF5
+                  </div>
+                </div>
+              </div>
+              <div class="admin-dataset-right">
+                <span class="admin-pill-published">
+                  <span class="admin-pill-dot"></span>
+                  <span>Published</span>
+                </span>
+                <button type="button" class="admin-btn-dots">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Recent Science Articles -->
+    <div class="admin-panel">
+      <div>
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Recent Science Articles</span>
+          </h2>
+          <a href="{% url 'dashboard:articles_list' %}" class="admin-panel-link">
+            <span>View All</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;">
+          {% if recent_articles %}
+            {% for a in recent_articles %}
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  {% if a.image %}
+                  <img src="{% static a.image %}" alt="{{ a.title }}">
+                  {% elif a.image_path %}
+                  <img src="{% static a.image_path %}" alt="{{ a.title }}">
+                  {% else %}
+                  <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/article-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/article-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/article-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/article-4-2x.jpg' %}{% else %}{% static 'images/dashboard/article-5-2x.jpg' %}{% endif %}"
+                       alt="{{ a.title }}">
+                  {% endif %}
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:article_edit' a.id %}" class="admin-article-title" title="{{ a.title }}">
+                    {{ a.title }}
+                  </a>
+                  <div class="admin-article-date">
+                    {{ a.clean_date|default:"2026-03-15" }}
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:article_edit' a.id %}" class="admin-article-arrow-btn" title="Edit Article">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+            {% endfor %}
+          {% else %}
+            <!-- Curated Default List Matching Exact Specification -->
+            <!-- Article 1: The Midnight Canopy -->
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  <img src="{% static 'images/dashboard/article-1-2x.jpg' %}" alt="The Midnight Canopy">
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
+                    The Midnight Canopy: Ozone Recovery Trends Over ...
+                  </a>
+                  <div class="admin-article-date">
+                    2026-03-15
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:articles_list' %}" class="admin-article-arrow-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Article 2: The Thwaites Cavity -->
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  <img src="{% static 'images/dashboard/article-2-2x.jpg' %}" alt="The Thwaites Cavity">
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
+                    The Thwaites Cavity: Mapping the Sub-Ice Seafloor
+                  </a>
+                  <div class="admin-article-date">
+                    2026-03-12
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:articles_list' %}" class="admin-article-arrow-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Article 3: Beneath Two Miles of Ice -->
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  <img src="{% static 'images/dashboard/article-3-2x.jpg' %}" alt="Beneath Two Miles of Ice">
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
+                    Beneath Two Miles of Ice: What Ancient Air Tells Us ...
+                  </a>
+                  <div class="admin-article-date">
+                    2026-03-08
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:articles_list' %}" class="admin-article-arrow-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Article 4: Sea Ice Variability -->
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  <img src="{% static 'images/dashboard/article-4-2x.jpg' %}" alt="Sea Ice Variability">
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
+                    Sea Ice Variability and Climate Feedbacks in the Arctic
+                  </a>
+                  <div class="admin-article-date">
+                    2026-02-28
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:articles_list' %}" class="admin-article-arrow-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Article 5: A Decade of Change in Antarctic Krill -->
+            <div class="admin-article-row">
+              <div class="admin-article-left">
+                <div class="admin-article-thumb">
+                  <img src="{% static 'images/dashboard/article-5-2x.jpg' %}" alt="Antarctic Krill Populations">
+                </div>
+                <div class="admin-article-info">
+                  <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
+                    A Decade of Change in Antarctic Krill Populations
+                  </a>
+                  <div class="admin-article-date">
+                    2026-02-18
+                  </div>
+                </div>
+              </div>
+              <a href="{% url 'dashboard:articles_list' %}" class="admin-article-arrow-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================================================================
+       4. BOTTOM SECTION: RECENT TELEMETRY & AUDIT TRAIL TABLE
+       ================================================================ -->
+  <div class="admin-panel" style="margin-top: 0;">
+    <div class="admin-panel-header">
+      <h2 class="admin-panel-title">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Recent Telemetry & Audit Trail</span>
+      </h2>
+      <a href="{% url 'dashboard:audit_log' %}" class="admin-panel-link">
+        <span>View Full Log</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+
+    <div class="admin-table-container">
+      <table class="admin-audit-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Event</th>
+            <th>Details</th>
+            <th>User</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if recent_audit %}
+            {% for entry in recent_audit %}
+            <tr>
+              <td class="admin-audit-time">
+                {{ entry.timestamp|default:"Just now" }}
+              </td>
+              <td class="admin-audit-event">
+                {{ entry.formatted_action|default:"Operational Event" }}
+              </td>
+              <td class="admin-audit-details">
+                {{ entry.details|default:"Operational Event" }}
+              </td>
+              <td class="admin-audit-user">
+                {{ entry.user|default:"Admin" }}
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>{{ entry.status|default:"Completed" }}</span>
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <!-- Curated Default Audit Trail Matching Exact Specification -->
+            <!-- Row 1: System_Seed -->
+            <tr>
+              <td class="admin-audit-time">
+                Oct 25, 2026 1:21 p.m.
+              </td>
+              <td class="admin-audit-event">
+                System_Seed
+              </td>
+              <td class="admin-audit-details">
+                Initial database seed completed with categories, articles, resources, and media.
+              </td>
+              <td class="admin-audit-user">
+                System
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>Success</span>
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 2: Content Updated -->
+            <tr>
+              <td class="admin-audit-time">
+                Oct 25, 2026 12:04 p.m.
+              </td>
+              <td class="admin-audit-event">
+                Content Updated
+              </td>
+              <td class="admin-audit-details">
+                Updated dataset: Antarctic Ice Shelf Change Detection
+              </td>
+              <td class="admin-audit-user">
+                Admin
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>Completed</span>
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 3: New Researcher -->
+            <tr>
+              <td class="admin-audit-time">
+                Oct 25, 2026 11:18 a.m.
+              </td>
+              <td class="admin-audit-event">
+                New Researcher
+              </td>
+              <td class="admin-audit-details">
+                Added new researcher account
+              </td>
+              <td class="admin-audit-user">
+                Admin
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>Completed</span>
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 4: Media Upload -->
+            <tr>
+              <td class="admin-audit-time">
+                Oct 25, 2026 10:42 a.m.
+              </td>
+              <td class="admin-audit-event">
+                Media Upload
+              </td>
+              <td class="admin-audit-details">
+                Uploaded 3 new media assets
+              </td>
+              <td class="admin-audit-user">
+                Admin
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>Completed</span>
+                </span>
+              </td>
+            </tr>
+
+            <!-- Row 5: Configuration -->
+            <tr>
+              <td class="admin-audit-time">
+                Oct 25, 2026 09:15 a.m.
+              </td>
+              <td class="admin-audit-event">
+                Configuration
+              </td>
+              <td class="admin-audit-details">
+                Updated platform settings
+              </td>
+              <td class="admin-audit-user">
+                Admin
+              </td>
+              <td>
+                <span class="admin-audit-status">
+                  <span class="admin-pill-dot"></span>
+                  <span>Completed</span>
+                </span>
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

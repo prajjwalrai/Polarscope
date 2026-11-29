@@ -1,0 +1,149 @@
+<!-- Navigation matching Integrated Polar Science -->
+<header class="border-b border-border bg-card/95 backdrop-blur-md sticky top-0 z-50 transition-colors" id="main-header">
+  <div class="max-w-wide mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 gap-4">
+
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 no-underline shrink-0 group">
+        {% include "components/brand_logo.html" %}
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Main navigation">
+        <a href="/"
+          class="relative py-5 transition {% if active_nav == 'home' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">
+          Home
+          {% if active_nav == 'home' %}
+          <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
+          {% endif %}
+        </a>
+        <a href="/explore/"
+          class="py-5 transition {% if active_nav == 'explore' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">Explore</a>
+        <a href="/repository/"
+          class="py-5 transition {% if active_nav == 'repository' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">Repository</a>
+        <a href="/media-archive/"
+          class="py-5 transition {% if active_nav == 'media' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">Media</a>
+        <a href="/news/"
+          class="py-5 transition {% if active_nav == 'news' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">News</a>
+        <a href="/about/"
+          class="py-5 transition {% if active_nav == 'about' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">About</a>
+        <a href="{% url 'core:contact' %}"
+          class="relative py-5 transition {% if active_nav == 'contact' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">
+          Contact
+          {% if active_nav == 'contact' %}
+          <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
+          {% endif %}
+        </a>
+      </nav>
+
+      <!-- Right Controls: Search, Theme Toggle, Auth -->
+      <div class="flex items-center gap-3">
+
+        <!-- Pill Theme Toggle -->
+        <button id="theme-toggle-btn" type="button"
+          class="px-2.5 py-1 rounded-full border border-border bg-cream text-secondary hover:border-stone transition flex items-center gap-1.5 cursor-pointer text-xs"
+          aria-label="Toggle dark and light theme" title="Toggle Theme">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500 dark:text-tertiary transition-colors"></i>
+          <span class="w-1.5 h-1.5 rounded-full bg-stone"></span>
+          <i data-lucide="moon" class="w-3.5 h-3.5 text-tertiary dark:text-blue-400 transition-colors"></i>
+        </button>
+
+        {% if current_user %}
+        <div class="hidden sm:flex items-center gap-3">
+          {% if current_user.role == 'admin' %}
+          <a href="/dashboard/" class="text-xs {% if '/dashboard' in request.path %}font-bold text-blue-600 dark:text-blue-400{% else %}font-semibold text-accent hover:underline{% endif %}">Control Center</a>
+          <span class="dot-sep text-slate-400">·</span>
+          {% endif %}
+          <a href="/accounts/profile/" class="text-xs font-medium text-heading hover:text-accent transition inline-flex items-center gap-2">
+            {% if current_user.avatar_url %}
+            <img src="{{ current_user.avatar_url }}" alt="Avatar" class="w-5 h-5 rounded-full object-cover border border-border">
+            {% endif %}
+            <span>{{ current_user.display_name|default:current_user.username|truncatechars:15 }}</span>
+          </a>
+          <a href="/accounts/logout/" class="text-xs text-faint hover:text-red-500 transition" aria-label="Sign out">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+        {% else %}
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="/accounts/login/" class="text-xs font-medium text-secondary hover:text-heading transition">Sign
+            in</a>
+          <a href="/accounts/register/"
+            class="btn btn-primary px-4 py-2 rounded-lg text-white !text-white text-xs font-semibold shadow-sm transition">Register</a>
+        </div>
+        {% endif %}
+
+        <!-- Mobile hamburger -->
+        <button id="mobile-menu-toggle" class="md:hidden p-2 text-secondary hover:text-heading transition"
+          aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="md:hidden hidden border-t border-border bg-card">
+    <div class="px-4 py-3 space-y-2 text-sm">
+      <a href="/" class="block py-2 text-heading font-medium">Home</a>
+      <a href="/explore/" class="block py-2 text-secondary hover:text-heading">Explore</a>
+      <a href="/repository/" class="block py-2 text-secondary hover:text-heading">Repository</a>
+      <a href="/media-archive/" class="block py-2 text-secondary hover:text-heading">Media</a>
+      <a href="/news/" class="block py-2 text-secondary hover:text-heading">News</a>
+      <a href="/about/" class="block py-2 text-secondary hover:text-heading">About</a>
+      <a href="{% url 'core:contact' %}" class="block py-2 {% if active_nav == 'contact' %}text-accent font-semibold{% else %}text-secondary hover:text-heading{% endif %}">Contact</a>
+      <hr class="border-border my-2">
+      <button id="mobile-theme-toggle-btn" type="button"
+        class="w-full flex items-center justify-between py-2 text-secondary text-left">
+        <span>Color Theme</span>
+        <span class="text-xs font-mono tag">
+          <span class="dark:hidden">Light</span>
+          <span class="hidden dark:inline">Dark</span>
+        </span>
+      </button>
+      <hr class="border-border my-2">
+      {% if current_user %}
+      <a href="/accounts/profile/" class="block py-2 text-secondary hover:text-heading">Profile</a>
+      {% if current_user.role == 'admin' %}
+      <a href="/dashboard/" class="block py-2 text-accent font-medium">Control Center</a>
+      {% endif %}
+      <a href="/accounts/logout/" class="block py-2 text-red-500">Sign out</a>
+      {% else %}
+      <a href="/accounts/login/" class="block py-2 text-secondary hover:text-heading">Sign in</a>
+      <a href="/accounts/register/" class="block py-2 font-medium text-accent">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.getElementById('mobile-menu-toggle');
+    var menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', function () {
+        menu.classList.toggle('hidden');
+      });
+    }
+
+    function toggleTheme() {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) { }
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
+
+    var themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', toggleTheme);
+    }
+
+    var mobileThemeBtn = document.getElementById('mobile-theme-toggle-btn');
+    if (mobileThemeBtn) {
+      mobileThemeBtn.addEventListener('click', toggleTheme);
+    }
+  });
+</script>

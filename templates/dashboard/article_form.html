@@ -1,0 +1,97 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}{% if editing %}Edit Article{% else %}Write Article{% endif %} — Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-3xl space-y-6">
+  <div class="flex items-center space-x-2 text-xs font-mono text-teal">
+    <a href="{% url 'dashboard:articles_list' %}" class="hover:underline">&larr; Back to Articles</a>
+  </div>
+
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">{% if editing %}Edit Article{% else %}Compose Scientific Article{% endif %}</h2>
+    <p class="text-xs text-muted mt-0.5">Publish editorial research narratives, topic guides, and field dispatches.</p>
+  </div>
+ 
+  {% if errors %}
+  <div class="flash flash-error">
+    {% for field, err in errors.items %}
+    <div><strong>{{ field }}:</strong> {{ err }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="form-label">Article Headline *</label>
+      <input type="text" name="title" value="{{ article.title|default:'' }}" required
+        class="form-input"
+        placeholder="e.g. Unlocking 800,000 Years of Climate Records from the Dome C Ice Core">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Author / Bylines</label>
+        <input type="text" name="author" value="{{ article.author|default:'' }}"
+          class="form-input"
+          placeholder="e.g. Dr. Marianne Lindqvist">
+      </div>
+
+      <div>
+        <label class="form-label">Topic Category</label>
+        <select name="category_id" class="form-input form-select">
+          <option value="">None / General Topic</option>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if article.category_id|stringformat:"s" == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Executive Summary</label>
+      <textarea name="summary" rows="3"
+        class="form-input"
+        placeholder="Brief abstract or standfirst for overview cards...">{{ article.summary|default:'' }}</textarea>
+    </div>
+
+    <div>
+      <label class="form-label">Article Body Content *</label>
+      <textarea name="body" rows="12" required
+        class="form-input font-serif leading-relaxed"
+        placeholder="Full article content in markdown or formatted text...">{{ article.body|default:'' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Featured Header Image</label>
+        <input type="file" name="image"
+          class="form-input text-xs file:mr-3 file:py-1 file:px-2 file:rounded file:border file:border-border file:text-xs file:bg-cream file:text-ink">
+        {% if article.image_path %}
+        <p class="text-2xs text-muted mt-1 font-mono">Current image: {{ article.image_path }}</p>
+        {% endif %}
+      </div>
+
+      <div>
+        <label class="form-label">Publication Status</label>
+        <select name="status" class="form-input form-select">
+          <option value="draft" {% if article.status == 'draft' %}selected{% endif %}>Draft (Internal Review)</option>
+          <option value="published" {% if article.status == 'published' %}selected{% endif %}>Published (Live)</option>
+          <option value="archived" {% if article.status == 'archived' %}selected{% endif %}>Archived</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-border flex items-center space-x-3">
+      <button type="submit" class="btn btn-primary">
+        {% if editing %}Update Article{% else %}Save & Publish Article{% endif %}
+      </button>
+      <a href="{% url 'dashboard:articles_list' %}" class="btn btn-outline">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

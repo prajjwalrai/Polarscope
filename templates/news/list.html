@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}News & Bulletins — Integrated Polar Science{% endblock %}
+{% block meta_description %}Official press updates, expedition logs, and polar bulletins.{% endblock %}
+
+{% block content %}
+<style>
+  .news-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(2, 6, 23, 0.94) 0%,
+        rgba(2, 6, 23, 0.86) 30%,
+        rgba(15, 23, 42, 0.65) 48%,
+        rgba(15, 23, 42, 0.20) 68%,
+        rgba(15, 23, 42, 0.0) 85%);
+    pointer-events: none;
+  }
+
+  .news-hero-bottom-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .news-text-shadow {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+
+  .news-sub-shadow {
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  }
+</style>
+
+<section
+  class="relative isolate overflow-hidden bg-slate-950 border-b border-border min-h-[22rem] sm:min-h-[28rem] flex items-center">
+  <img src="{% static 'images/image4.png' %}" alt="Polar research vessel navigating through sea ice"
+    class="absolute inset-0 h-full w-full object-cover object-[58%_center] sm:object-center brightness-95">
+  <div class="news-hero-overlay"></div>
+  <div class="news-hero-bottom-overlay"></div>
+
+  <div class="relative mx-auto w-full max-w-wide px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2.5 mb-3.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300 news-sub-shadow">OPERATIONAL
+          DISPATCHES</span>
+        <span class="w-8 h-[1.5px] bg-cyan-400"></span>
+      </div>
+      <h1
+        class="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] font-bold text-white tracking-tight leading-[1.08] news-text-shadow">
+        Polar News<br>
+        <span class="text-blue-300">& Dispatches</span>
+      </h1>
+      <p class="mt-4 max-w-xl text-sm sm:text-base text-slate-100 font-medium leading-relaxed news-sub-shadow">
+        Field updates, scientific milestones, and operational bulletins from Arctic and Antarctic research voyages.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="max-w-content mx-auto px-4 sm:px-6 py-10">
+  <!-- Filter Pills -->
+  <div class="mb-8 flex flex-wrap gap-2">
+    <a href="{% url 'news:list' %}" class="filter-pill {% if not selected_type %}active{% endif %}">
+      All Updates
+    </a>
+    {% for t in news_type_choices %}
+    <a href="{% url 'news:list' %}?type={{ t.value }}" class="filter-pill {% if selected_type == t.value %}active{% endif %}">
+      {{ t.label }}
+    </a>
+    {% endfor %}
+  </div>
+
+  {% if news_items %}
+  <div class="space-y-4">
+    {% for item in news_items %}
+    <article class="card p-5 rounded-2xl hover:border-slate-300 dark:hover:border-slate-700 transition">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="tag tag-blue font-semibold uppercase">{{ item.display_type|default:"Bulletin" }}</span>
+        {% if item.location %}
+        <span class="meta-text">{{ item.location }}</span>
+        {% endif %}
+        <span class="dot-sep">·</span>
+        <span class="meta-text">{{ item.display_date|default:"Recent" }}</span>
+      </div>
+      
+      <h2 class="text-base sm:text-lg font-bold text-heading leading-snug">
+        <a href="{% url 'news:detail' item.id %}" class="hover:text-accent transition">{{ item.title }}</a>
+      </h2>
+      
+      {% if item.summary %}
+      <p class="text-xs sm:text-sm text-secondary mt-2 line-clamp-2 leading-relaxed">{{ item.summary }}</p>
+      {% endif %}
+      
+      <div class="mt-4 pt-3 border-t border-border flex items-center justify-between meta-text">
+        <span>{{ item.source|default:"Polar Science Communications" }}</span>
+        <a href="{% url 'news:detail' item.id %}" class="link-accent flex items-center gap-1">
+          <span>Read Dispatch</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with current_page=current_page total_pages=total_pages base_url=request.path query_params=request.GET %}
+
+  {% else %}
+  <div class="card p-12 text-center rounded-2xl">
+    <i data-lucide="radio" class="w-10 h-10 mx-auto text-tertiary mb-3"></i>
+    <h3 class="text-lg font-bold text-heading">No dispatches in this category</h3>
+    <p class="text-xs text-secondary mt-1 max-w-sm mx-auto">Field communications and station updates will appear here once broadcast.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

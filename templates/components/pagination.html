@@ -1,0 +1,29 @@
+{% comment %}
+Pagination component.
+Usage: include "components/pagination.html" with current_page=page total_pages=total_pages base_url=request.path query_params=request.GET
+{% endcomment %}
+{% if total_pages > 1 %}
+<nav class="pagination mt-8" aria-label="Pagination">
+  {% if current_page > 1 %}
+    <a href="{{ base_url }}?page={{ current_page|add:'-1' }}{% for key, val in query_params.items %}{% if key != 'page' %}&{{ key }}={{ val }}{% endif %}{% endfor %}" aria-label="Previous page">&larr; Prev</a>
+  {% else %}
+    <span class="disabled">&larr; Prev</span>
+  {% endif %}
+
+  {% for p in page_range %}
+    {% if p == current_page %}
+      <span class="active" aria-current="page">{{ p }}</span>
+    {% elif p == '...' %}
+      <span class="opacity-50">…</span>
+    {% else %}
+      <a href="{{ base_url }}?page={{ p }}{% for key, val in query_params.items %}{% if key != 'page' %}&{{ key }}={{ val }}{% endif %}{% endfor %}">{{ p }}</a>
+    {% endif %}
+  {% endfor %}
+
+  {% if current_page < total_pages %}
+    <a href="{{ base_url }}?page={{ current_page|add:'1' }}{% for key, val in query_params.items %}{% if key != 'page' %}&{{ key }}={{ val }}{% endif %}{% endfor %}" aria-label="Next page">Next &rarr;</a>
+  {% else %}
+    <span class="disabled">Next &rarr;</span>
+  {% endif %}
+</nav>
+{% endif %}

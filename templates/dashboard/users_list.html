@@ -1,0 +1,65 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Researchers & Accounts — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+    <div>
+      <h2 class="text-xl font-serif text-ink font-medium">Researcher Accounts</h2>
+      <p class="text-xs text-muted mt-0.5">Total registered users: {{ total }} accounts</p>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <form method="GET" class="flex gap-2 text-xs">
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-3 text-muted"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search by username or email..."
+        class="form-input pl-8 py-2 text-xs">
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+  </form>
+
+  <!-- Users Table -->
+  <div class="card overflow-hidden">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>
+            <span class="font-medium text-ink text-xs block">{{ u.display_name|default:u.username }}</span>
+            <span class="text-muted font-mono text-2xs">@{{ u.username }}</span>
+          </td>
+          <td class="text-slate font-mono text-xs">
+            {{ u.email }}
+          </td>
+          <td>
+            <span class="tag {% if u.role == 'admin' %}tag-teal{% else %}tag{% endif %}">
+              {{ u.role }}
+            </span>
+          </td>
+          <td class="text-muted font-mono text-2xs">
+            {{ u.created_at|default:"Initial" }}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="py-8 text-center text-muted font-mono">No accounts found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with current_page=current_page total_pages=total_pages base_url=request.path query_params=request.GET %}
+</div>
+{% endblock %}

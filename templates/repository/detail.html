@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}{{ resource.title }} — Integrated Polar Science{% endblock %}
+{% block meta_description %}{{ resource.abstract|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<article class="max-w-content mx-auto px-4 sm:px-6 py-8 md:py-12">
+  
+  <!-- Back navigation and actions bar -->
+  <div class="flex items-center justify-between pb-4 border-b border-border mb-8 text-xs font-medium">
+    <a href="{% url 'repository:list' %}" class="link-accent inline-flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>Back to Repository Index</span>
+    </a>
+    
+    {% if request.current_user %}
+    <form method="POST" action="{% url 'repository:toggle_bookmark' resource.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-secondary btn-sm {% if is_bookmarked %}bg-teal-light border-accent text-accent{% endif %}">
+        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+        <span>{% if is_bookmarked %}Saved to Library{% else %}Save Resource{% endif %}</span>
+      </button>
+    </form>
+    {% endif %}
+  </div>
+
+  <!-- Header -->
+  <header class="mb-8">
+    <div class="flex items-center gap-2 mb-3 flex-wrap">
+      <span class="tag {% if resource.type == 'dataset' %}tag-cyan{% elif resource.type == 'media' %}tag-purple{% else %}tag-blue{% endif %} font-semibold uppercase">
+        {{ resource.type|default:"Dataset" }}
+      </span>
+      {% if category %}
+      <span class="tag">{{ category.name }}</span>
+      {% endif %}
+      <span class="meta-text">Indexed {{ resource.created_at|default:"2026" }}</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-heading leading-tight tracking-tight">
+      {{ resource.title }}
+    </h1>
+  </header>
+
+  <!-- Grid: Abstract & Documentation (left) vs Scientific Metadata (right) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left Column (8 cols) -->
+    <div class="lg:col-span-8 space-y-6">
+      
+      <!-- Abstract Card -->
+      <div class="card p-6 md:p-7 rounded-xl">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-tertiary mb-3 flex items-center gap-2">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-accent"></i>
+          <span>Scientific Abstract</span>
+        </h2>
+        <p class="text-sm sm:text-base text-body leading-relaxed font-sans">
+          {{ resource.abstract }}
+        </p>
+      </div>
+
+      {% if resource.content %}
+      <div class="card p-6 md:p-7 rounded-xl">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-tertiary mb-4">Documentation & Observations</h2>
+        <div class="article-body text-sm sm:text-base">
+          {{ resource.content|linebreaks }}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Download Box -->
+      {% if resource.file_url %}
+      <div class="card p-5 sm:p-6 rounded-xl bg-cream flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-accent/20">
+        <div>
+          <h3 class="text-base font-bold text-heading flex items-center gap-2">
+            <i data-lucide="download-cloud" class="w-4 h-4 text-accent"></i>
+            Download Research Data Package
+          </h3>
+          <p class="text-xs text-tertiary mt-1">Verified payload archive · File size: {{ resource.file_size|default:"Direct Download" }}</p>
+        </div>
+        <a href="{{ resource.file_url }}" download class="btn btn-primary shrink-0">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download Package</span>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right Sidebar Metadata (4 cols) -->
+    <aside class="lg:col-span-4 space-y-5">
+      <div class="card p-5 rounded-xl space-y-4 text-xs font-mono">
+        <div>
+          <span class="text-tertiary uppercase tracking-wider text-[0.6875rem] block mb-1">Principal Investigator / Authors</span>
+          <span class="font-sans font-medium text-heading text-sm block">{{ resource.authors|default:"Polar Research Expedition" }}</span>
+        </div>
+
+        {% if resource.doi %}
+        <div class="pt-3 border-t border-border">
+          <span class="text-tertiary uppercase tracking-wider text-[0.6875rem] block mb-1">Digital Object Identifier (DOI)</span>
+          <a href="https://doi.org/{{ resource.doi }}" target="_blank" rel="noopener" class="text-accent hover:underline break-all block">
+            {{ resource.doi }}
+          </a>
+        </div>
+        {% endif %}
+
+        <div class="pt-3 border-t border-border">
+          <span class="text-tertiary uppercase tracking-wider text-[0.6875rem] block mb-1">Licensing Protocol</span>
+          <span class="font-sans text-secondary block">Creative Commons Attribution 4.0 Open Science</span>
+        </div>
+
+        <div class="pt-3 border-t border-border">
+          <span class="text-tertiary uppercase tracking-wider text-[0.6875rem] block mb-1">Citation Format (BibTeX)</span>
+          <div class="p-2.5 rounded-lg bg-cream text-[0.6875rem] font-mono text-secondary select-all overflow-x-auto">
+            @dataset{polar_{{ resource.id }},<br>
+            &nbsp;&nbsp;title={{"{"}}{{ resource.title }}{{"}"}},<br>
+            &nbsp;&nbsp;year={2026}<br>
+            }
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</article>
+{% endblock %}

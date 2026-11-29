@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title }} — Integrated Polar Science{% endblock %}
+{% block meta_description %}{{ item.summary|default:item.title }}{% endblock %}
+
+{% block content %}
+<article class="max-w-reading mx-auto px-4 sm:px-6 py-10 md:py-14">
+  <div class="flex items-center justify-between text-xs font-semibold mb-6 pb-4 border-b border-border">
+    <a href="{% url 'news:list' %}" class="link-accent inline-flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>Back to Dispatches</span>
+    </a>
+  </div>
+
+  <header class="mb-8">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="tag tag-blue uppercase font-semibold">{{ item.type|default:"Bulletin" }}</span>
+      {% if item.location %}
+      <span class="meta-text">{{ item.location }}</span>
+      {% endif %}
+    </div>
+    
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-heading leading-tight tracking-tight">
+      {{ item.title }}
+    </h1>
+    
+    <div class="mt-4 pt-4 border-t border-border flex items-center justify-between meta-text">
+      <span>{{ item.source|default:"Polar Science Communications" }}</span>
+      <span>{{ item.published_at|default:"Recent" }}</span>
+    </div>
+  </header>
+
+  {% if item.image_url %}
+  <div class="mb-8 rounded-2xl overflow-hidden border border-border shadow-sm">
+    <img src="{{ item.image_url }}" alt="{{ item.title }}" class="w-full h-auto object-cover max-h-[460px]">
+    {% if item.image_caption %}
+    <p class="text-xs text-secondary p-3 bg-cream text-center font-mono border-t border-border">{{ item.image_caption }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="article-body">
+    {{ item.body|default:item.summary|linebreaks }}
+  </div>
+</article>
+{% endblock %}

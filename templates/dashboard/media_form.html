@@ -1,0 +1,116 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}{% if editing %}Edit Media Asset{% else %}Upload Media Asset{% endif %} — Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-3xl space-y-6">
+  <div class="flex items-center space-x-2 text-xs font-mono text-teal">
+    <a href="{% url 'dashboard:media_list' %}" class="hover:underline">&larr; Back to Media Archive</a>
+  </div>
+
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">{% if editing %}Edit Media Asset{% else %}Ingest Expedition Media Asset{% endif %}</h2>
+    <p class="text-xs text-muted mt-0.5">Upload high-resolution photography, scientific video, audio, or 3D terrain models.</p>
+  </div>
+
+  {% if errors %}
+  <div class="flash flash-error">
+    {% for field, err in errors.items %}
+    <div><strong>{{ field }}:</strong> {{ err }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="form-label">Asset Title *</label>
+      <input type="text" name="title" value="{{ item.title|default:'' }}" required
+        class="form-input"
+        placeholder="e.g. Larsen C Ice Shelf Rift Aerial Survey (120m Alt)">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Media Type</label>
+        <select name="media_type" class="form-input form-select">
+          <option value="photograph" {% if item.media_type == 'photograph' %}selected{% endif %}>Photograph</option>
+          <option value="video" {% if item.media_type == 'video' %}selected{% endif %}>Video Footage</option>
+          <option value="audio" {% if item.media_type == 'audio' %}selected{% endif %}>Audio Field Dispatch</option>
+          <option value="model3d" {% if item.media_type == 'model3d' %}selected{% endif %}>3D LiDAR / Elevation Model</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label">Category</label>
+        <select name="category_id" class="form-input form-select">
+          <option value="">None / General</option>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if item.category_id|stringformat:"s" == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Detailed Caption</label>
+      <textarea name="caption" rows="3"
+        class="form-input"
+        placeholder="Scientific and contextual caption...">{{ item.caption|default:'' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Photographer / Recordist / Creator</label>
+        <input type="text" name="creator" value="{{ item.creator|default:'' }}"
+          class="form-input"
+          placeholder="e.g. Antarctic Reconnaissance Unit">
+      </div>
+
+      <div>
+        <label class="form-label">License</label>
+        <input type="text" name="license" value="{{ item.license|default:'CC BY 4.0' }}"
+          class="form-input">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Media File Upload {% if not editing %}*{% endif %}</label>
+        <input type="file" name="file"
+          class="form-input text-xs file:mr-3 file:py-1 file:px-2 file:rounded file:border file:border-border file:text-xs file:bg-cream file:text-ink">
+        {% if item.thumbnail_path or item.file_path %}
+        <div class="mt-2 flex items-center space-x-3 p-2 rounded border border-border bg-card">
+          <div class="w-14 h-14 rounded overflow-hidden shrink-0 bg-cream border border-border">
+            <img src="{% if item.thumbnail_path %}{% static item.thumbnail_path %}{% else %}{% static item.file_path %}{% endif %}" alt="Preview" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0 text-2xs font-mono text-muted">
+            <p class="text-ink font-sans font-medium">Current Media Asset Image</p>
+            <p class="truncate">{{ item.thumbnail_path|default:item.file_path }}</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label class="form-label">Status</label>
+        <select name="status" class="form-input form-select">
+          <option value="published" {% if item.status == 'published' %}selected{% endif %}>Published</option>
+          <option value="draft" {% if item.status == 'draft' %}selected{% endif %}>Draft</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-border flex items-center space-x-3">
+      <button type="submit" class="btn btn-primary">
+        {% if editing %}Update Media Asset{% else %}Upload & Ingest Media{% endif %}
+      </button>
+      <a href="{% url 'dashboard:media_list' %}" class="btn btn-outline">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

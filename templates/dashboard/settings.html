@@ -1,0 +1,50 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}System Settings — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-2xl space-y-6">
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">Station & System Configuration</h2>
+    <p class="text-xs text-muted mt-0.5">MongoDB cluster status, session maintenance, and environment diagnostics.</p>
+  </div>
+
+  <div class="card p-6 space-y-6">
+    <div>
+      <h3 class="text-base font-serif text-ink font-medium mb-3">Database Diagnostics</h3>
+      <dl class="space-y-3 text-xs">
+        <div class="flex items-center justify-between pb-2 border-b border-border">
+          <dt class="text-muted font-mono">Engine</dt>
+          <dd class="text-ink font-medium">MongoDB via PyMongo (Relational-Free)</dd>
+        </div>
+        <div class="flex items-center justify-between pb-2 border-b border-border">
+          <dt class="text-muted font-mono">Indexes</dt>
+          <dd class="text-green font-medium flex items-center space-x-1">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Active (Text Search + TTL + Unique)</span>
+          </dd>
+        </div>
+        <div class="flex items-center justify-between">
+          <dt class="text-muted font-mono">Design System</dt>
+          <dd class="text-ink font-medium">Nordic Paper Editorial Design System</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="pt-4 border-t border-border">
+      <h3 class="text-base font-serif text-ink font-medium mb-2">Session Maintenance</h3>
+      <p class="text-xs text-muted mb-4 leading-relaxed">
+        Purge expired cryptographic sessions stored in the MongoDB <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-2xs">sessions</code> collection to maintain optimal cluster storage.
+      </p>
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="cleanup_sessions">
+        <button type="submit" class="btn btn-outline btn-sm">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5 text-rust"></i>
+          <span>Purge Expired Sessions</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

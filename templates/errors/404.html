@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Station Unreachable — Integrated Polar Science{% endblock %}
+
+{% block content %}
+<div class="py-24 px-4 sm:px-6 text-center max-w-lg mx-auto">
+  <div class="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-4">
+    <i data-lucide="compass" class="w-7 h-7"></i>
+  </div>
+  <span class="tag tag-amber text-[0.6875rem] font-bold uppercase mb-2">Telemetry Error 404</span>
+  <h1 class="text-3xl sm:text-4xl font-bold text-heading tracking-tight mt-2">Station Unreachable</h1>
+  <p class="text-secondary text-sm mt-3 leading-relaxed">
+    The scientific resource, dispatch record, or dataset you requested could not be located in the current polar index.
+  </p>
+  <div class="mt-8 flex items-center justify-center space-x-3">
+    <a href="/" class="btn btn-primary text-xs">Return to Home</a>
+    <a href="{% url 'repository:list' %}" class="btn btn-secondary text-xs">Search Repository</a>
+  </div>
+</div>
+{% endblock %}

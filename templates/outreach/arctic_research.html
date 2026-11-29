@@ -1,0 +1,530 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Arctic Research — Integrated Polar Science{% endblock %}
+{% block meta_description %}A comprehensive look at scientific research, natural systems, and ongoing exploration in the Arctic region.{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/arctic-research.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="arctic-page-wrapper">
+
+  <!-- ================================================================
+       1. TOP PANORAMIC HERO BANNER
+       ================================================================ -->
+  <section class="arctic-hero-banner" style="background-image: linear-gradient(90deg, rgba(6, 26, 51, 0.97) 0%, rgba(7, 33, 64, 0.92) 28%, rgba(8, 42, 82, 0.68) 50%, rgba(8, 42, 82, 0.15) 75%, rgba(8, 42, 82, 0.0) 100%), url('{% static 'images/topic-arctic-research.jpg' %}');" aria-label="Arctic Research Header">
+    <div class="arctic-hero-container">
+      
+      <!-- Breadcrumb Link -->
+      <a href="{% url 'outreach:explore_index' %}" class="arctic-breadcrumb">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Explore</span>
+        <span class="opacity-60">/</span>
+        <span>Arctic Research</span>
+      </a>
+
+      <!-- Title -->
+      <h1 class="arctic-hero-title">Arctic <span class="arctic-gradient-text">Research</span></h1>
+
+      <!-- Subtitle -->
+      <p class="arctic-hero-desc">
+        A comprehensive look at scientific research, natural systems, and ongoing exploration in the Arctic region.
+      </p>
+
+      <!-- Action Buttons Row -->
+      <div class="arctic-hero-btn-row">
+        <a href="#resources" class="arctic-hero-btn-primary">
+          <span>Explore Resources</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       MAIN BODY CONTENT CONTAINER
+       ================================================================ -->
+  <div class="arctic-content-container">
+
+    <!-- ================================================================
+         2. ARCTIC VITAL SIGNS & CLIMATE TELEMETRY STRIP
+         ================================================================ -->
+    <section class="arctic-telemetry-bar" aria-label="Arctic Vital Signs">
+      
+      <!-- Indicator 1: Sea Ice Extent -->
+      <div class="arctic-telemetry-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=sea+ice';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=sea+ice'; event.preventDefault(); }">
+        <div class="arctic-telemetry-top">
+          <span class="arctic-telemetry-label">Sea Ice Minimum</span>
+          <span class="arctic-telemetry-badge bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">–1.35M km²</span>
+        </div>
+        <div class="arctic-telemetry-val">4.28 M km²</div>
+        <div class="arctic-telemetry-sub">September satellite record vs 1981–2010 mean</div>
+      </div>
+
+      <!-- Indicator 2: Greenland Mass Loss -->
+      <div class="arctic-telemetry-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=greenland';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=greenland'; event.preventDefault(); }">
+        <div class="arctic-telemetry-top">
+          <span class="arctic-telemetry-label">Greenland Ice Loss</span>
+          <span class="arctic-telemetry-badge bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">Accelerating</span>
+        </div>
+        <div class="arctic-telemetry-val">–270 Gt/yr</div>
+        <div class="arctic-telemetry-sub">~0.75 mm annual contribution to global sea level rise</div>
+      </div>
+
+      <!-- Indicator 3: Atmospheric CO2 -->
+      <div class="arctic-telemetry-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=atmosphere';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=atmosphere'; event.preventDefault(); }">
+        <div class="arctic-telemetry-top">
+          <span class="arctic-telemetry-label">Atmospheric CO₂</span>
+          <span class="arctic-telemetry-badge bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">Baseline</span>
+        </div>
+        <div class="arctic-telemetry-val">424.8 ppm</div>
+        <div class="arctic-telemetry-sub">Zeppelin Observatory, Ny-Ålesund, Svalbard (78°55'N)</div>
+      </div>
+
+
+      <!-- Indicator 4: Permafrost Active Layer -->
+      <div class="arctic-telemetry-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=permafrost';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=permafrost'; event.preventDefault(); }">
+        <div class="arctic-telemetry-top">
+          <span class="arctic-telemetry-label">Active Layer Thaw</span>
+          <span class="arctic-telemetry-badge bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">+0.42 m</span>
+        </div>
+        <div class="arctic-telemetry-val">~1.85 m Depth</div>
+        <div class="arctic-telemetry-sub">Circumpolar borehole network continuous tracking</div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         3. ABOUT ARCTIC RESEARCH & AT A GLANCE (2-COL)
+         ================================================================ -->
+    <section class="arctic-about-grid mb-12" aria-label="About and Key Stats">
+      
+      <!-- Left: About Arctic Research -->
+      <div>
+        <div class="arctic-about-heading-wrap">
+          <div class="arctic-about-accent-bar"></div>
+          <h2 class="arctic-section-title">About Arctic Research</h2>
+        </div>
+        <p class="arctic-about-text">
+          Arctic Research is the scientific study of the Arctic region—its climate, ice, land, oceans, ecosystems, and the rapid changes occurring due to global warming. It helps us understand how the Arctic works, monitor environmental changes, and predict their impact on the planet's climate, sea levels, and biodiversity.
+        </p>
+      </div>
+
+      <!-- Right: At a Glance Card -->
+      <div class="arctic-glance-card">
+        <div class="arctic-glance-header">
+          <svg class="arctic-glance-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+          </svg>
+          <h3 class="arctic-glance-title">At a Glance</h3>
+        </div>
+
+        <div class="arctic-glance-grid">
+          
+          <!-- Metric 1: Typical temperature -->
+          <div class="arctic-glance-item">
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+            <div>
+              <div class="arctic-glance-val">-40°C to 10°C</div>
+              <div class="arctic-glance-lbl">Typical temperature</div>
+            </div>
+          </div>
+
+          <!-- Metric 2: Daylight in summer -->
+          <div class="arctic-glance-item">
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <div>
+              <div class="arctic-glance-val">24 Hours</div>
+              <div class="arctic-glance-lbl">Daylight in summer</div>
+            </div>
+          </div>
+
+          <!-- Metric 3: Arctic region area -->
+          <div class="arctic-glance-item">
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <div>
+              <div class="arctic-glance-val">~14.5 Million km²</div>
+              <div class="arctic-glance-lbl">Arctic region area</div>
+            </div>
+          </div>
+
+          <!-- Metric 4: Warming than global average -->
+          <div class="arctic-glance-item">
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            <div>
+              <div class="arctic-glance-val">~4× Faster</div>
+              <div class="arctic-glance-lbl">Warming than global average</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         4. MAJOR RESEARCH AREAS (4 FEATURE CARDS)
+         ================================================================ -->
+    <section class="mb-14" aria-label="Major Research Areas">
+      <div class="arctic-areas-header">
+        <h2 class="arctic-section-title">Major Research Areas</h2>
+        <a href="{% url 'outreach:explore_index' %}" class="arctic-areas-link">
+          <span>In-Depth Overview</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="arctic-areas-grid">
+        
+        <!-- Area 1: Sea Ice Studies -->
+        <div class="arctic-area-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=sea+ice';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=sea+ice'; event.preventDefault(); }">
+          <div class="arctic-area-badge arctic-area-badge-blue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <path d="m20 16-4-4 4-4"></path>
+              <path d="m4 8 4 4-4 4"></path>
+              <path d="m16 4-4 4-4-4"></path>
+              <path d="m8 20 4-4 4 4"></path>
+            </svg>
+          </div>
+          <h3 class="arctic-area-title">Sea Ice Studies</h3>
+          <p class="arctic-area-desc">
+            Ice formation, melting, thickness, and seasonal changes.
+          </p>
+        </div>
+
+        <!-- Area 2: Permafrost -->
+        <div class="arctic-area-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=permafrost';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=permafrost'; event.preventDefault(); }">
+          <div class="arctic-area-badge arctic-area-badge-purple">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="arctic-area-title">Permafrost</h3>
+          <p class="arctic-area-desc">
+            Frozen ground, its thawing, and release of greenhouse gases like methane.
+          </p>
+        </div>
+
+        <!-- Area 3: Polar Ecosystems -->
+        <div class="arctic-area-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=ecosystems';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=ecosystems'; event.preventDefault(); }">
+          <div class="arctic-area-badge arctic-area-badge-green">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+          <h3 class="arctic-area-title">Polar Ecosystems</h3>
+          <p class="arctic-area-desc">
+            Arctic wildlife, biodiversity, and how species adapt to extreme cold.
+          </p>
+        </div>
+
+        <!-- Area 4: Field Exploration -->
+        <div class="arctic-area-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=expeditions';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=expeditions'; event.preventDefault(); }">
+          <div class="arctic-area-badge arctic-area-badge-blue">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+            </svg>
+          </div>
+          <h3 class="arctic-area-title">Field Exploration</h3>
+          <p class="arctic-area-desc">
+            Research stations, expeditions, and on-ground observations in the Arctic.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. KEY ARCTIC RESEARCH STATIONS & OBSERVATORIES
+         ================================================================ -->
+    <section class="arctic-stations-section" aria-label="Arctic Research Stations">
+      <div class="arctic-areas-header">
+        <div>
+          <h2 class="arctic-section-title">Key Arctic Research Stations</h2>
+          <p class="text-xs text-secondary mt-1">High-latitude outposts maintaining year-round cryospheric and atmospheric telemetry.</p>
+        </div>
+        <span class="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-3 py-1 rounded-full">89 Active Observatories</span>
+      </div>
+
+      <div class="arctic-stations-grid">
+        
+        <!-- Station 1: Ny-Ålesund -->
+        <div class="arctic-station-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=Ny-Alesund';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=Ny-Alesund'; event.preventDefault(); }">
+          <div class="arctic-station-img-wrap">
+            <img src="{% static 'images/stations/station-ny-alesund.jpg' %}" alt="Ny-Ålesund Research Settlement">
+            <span class="arctic-station-coords">78°55'N, 11°56'E</span>
+          </div>
+          <div class="arctic-station-content">
+            <div>
+              <h3 class="arctic-station-name">Ny-Ålesund Science Base</h3>
+              <div class="arctic-station-nation">Svalbard, Norway</div>
+              <p class="arctic-station-desc">
+                World's northernmost civil research community. Hosts Zeppelin Observatory for continuous aerosol chemistry and marine baseline tracking.
+              </p>
+            </div>
+            <div class="arctic-station-tags">
+              <span class="arctic-station-tag">Atmosphere</span>
+              <span class="arctic-station-tag">Marine Biology</span>
+              <span class="arctic-station-tag">Glaciology</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Station 2: Summit Camp -->
+        <div class="arctic-station-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=Summit+Camp';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=Summit+Camp'; event.preventDefault(); }">
+          <div class="arctic-station-img-wrap">
+            <img src="{% static 'images/stations/station-summit-greenland.jpg' %}" alt="Summit Camp Greenland">
+            <span class="arctic-station-coords">72°34'N, 38°27'W • 3,216m ASL</span>
+          </div>
+          <div class="arctic-station-content">
+            <div>
+              <h3 class="arctic-station-name">Summit Camp Observatory</h3>
+              <div class="arctic-station-nation">Greenland Ice Sheet</div>
+              <p class="arctic-station-desc">
+                Located at the apex of the Greenland ice sheet. Conducts air-snow exchange, photochemistry, and deep GISP2 paleoclimate ice core sampling.
+              </p>
+            </div>
+            <div class="arctic-station-tags">
+              <span class="arctic-station-tag">Ice Cores</span>
+              <span class="arctic-station-tag">Paleoclimate</span>
+              <span class="arctic-station-tag">Boundary Layer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Station 3: Toolik Field Station -->
+        <div class="arctic-station-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=Toolik';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=Toolik'; event.preventDefault(); }">
+          <div class="arctic-station-img-wrap">
+            <img src="{% static 'images/stations/station-toolik-alaska.jpg' %}" alt="Toolik Field Station Alaska">
+            <span class="arctic-station-coords">68°38'N, 149°36'W</span>
+          </div>
+          <div class="arctic-station-content">
+            <div>
+              <h3 class="arctic-station-name">Toolik Field Station</h3>
+              <div class="arctic-station-nation">North Slope, Alaska</div>
+              <p class="arctic-station-desc">
+                Premier Arctic terrestrial research outpost. Flagship for Long-Term Ecological Research (LTER) on tundra permafrost and thermokarst streams.
+              </p>
+            </div>
+            <div class="arctic-station-tags">
+              <span class="arctic-station-tag">Tundra Ecology</span>
+              <span class="arctic-station-tag">Carbon Flux</span>
+              <span class="arctic-station-tag">Permafrost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Station 4: CHARS -->
+        <div class="arctic-station-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=CHARS';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=CHARS'; event.preventDefault(); }">
+          <div class="arctic-station-img-wrap">
+            <img src="{% static 'images/stations/station-chars-canada.jpg' %}" alt="Canadian High Arctic Research Station">
+            <span class="arctic-station-coords">69°07'N, 105°03'W</span>
+          </div>
+          <div class="arctic-station-content">
+            <div>
+              <h3 class="arctic-station-name">CHARS Research Station</h3>
+              <div class="arctic-station-nation">Nunavut, Canada</div>
+              <p class="arctic-station-desc">
+                State-of-the-art facility in Cambridge Bay advancing polar engineering, genomic monitoring, and Indigenous knowledge co-production.
+              </p>
+            </div>
+            <div class="arctic-station-tags">
+              <span class="arctic-station-tag">Cryo-Engineering</span>
+              <span class="arctic-station-tag">Genomics</span>
+              <span class="arctic-station-tag">Co-Science</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. WHY ARCTIC RESEARCH MATTERS? (PANORAMIC FEATURE BANNER)
+         ================================================================ -->
+    <section class="arctic-matters-banner mb-14" aria-label="Why Arctic Research Matters">
+      <div class="arctic-matters-grid">
+        
+        <!-- Left: Statement -->
+        <div>
+          <h2 class="arctic-matters-title">Why Arctic <span class="arctic-gradient-text">Research Matters?</span></h2>
+          <p class="arctic-matters-desc">
+            The Arctic is changing faster than any other region on Earth. Research here is crucial for understanding climate change, rising sea levels, shifting weather patterns, and its global impact on ecosystems and human life.
+          </p>
+        </div>
+
+        <!-- Right: 3 Key Pillars -->
+        <div class="arctic-matters-pillars">
+          
+          <div class="arctic-pillar-item">
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+            <span class="arctic-pillar-label">Climate<br>Regulation</span>
+          </div>
+
+          <div class="arctic-pillar-item">
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+            <span class="arctic-pillar-label">Sea-Level<br>Changes</span>
+          </div>
+
+          <div class="arctic-pillar-item">
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            <span class="arctic-pillar-label">Biodiversity<br>Protection</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         8. CIRCUMPOLAR OBSERVING INITIATIVES & NETWORKS
+         ================================================================ -->
+    <section class="arctic-initiatives-section" aria-label="Circumpolar Observing Initiatives">
+      <div class="arctic-areas-header">
+        <div>
+          <h2 class="arctic-section-title">Circumpolar Observing Networks</h2>
+          <p class="text-xs text-secondary mt-1">Autonomous sensing programs gathering non-stop observational facts.</p>
+        </div>
+      </div>
+
+      <div class="arctic-initiatives-grid">
+        
+        <div class="arctic-init-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=MOSAiC';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=MOSAiC'; event.preventDefault(); }">
+          <div class="arctic-init-icon-box">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h3 class="arctic-init-title">MOSAiC Year-Round Transpolar Drift</h3>
+            <p class="arctic-init-text">
+              The landmark multi-nation expedition freezing research icebreaker <em>Polarstern</em> into pack ice to capture a full seasonal cycle of Arctic climate couplings from stratosphere down to deep ocean abyss.
+            </p>
+          </div>
+        </div>
+
+        <div class="arctic-init-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=CryoSat';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=CryoSat'; event.preventDefault(); }">
+          <div class="arctic-init-icon-box">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="arctic-init-title">CryoSat-2 & ICESat-2 Dual Constellation</h3>
+            <p class="arctic-init-text">
+              Synchronized European Space Agency radar altimetry and NASA spaceborne photon-counting LiDAR surveys providing monthly 3D elevation maps of sea ice freeboard and Greenland ice margins.
+            </p>
+          </div>
+        </div>
+
+        <div class="arctic-init-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=oceanography';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=oceanography'; event.preventDefault(); }">
+          <div class="arctic-init-icon-box">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="arctic-init-title">Ice-Tethered Profilers (ITP) Network</h3>
+            <p class="arctic-init-text">
+              Automated oceanographic buoys anchored to drifting multi-year ice, sending motor-driven CTD profilers down to 800 meters depth to transmit live salinity, temperature, and current velocity via satellite.
+            </p>
+          </div>
+        </div>
+
+        <div class="arctic-init-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q=INTERACT';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q=INTERACT'; event.preventDefault(); }">
+          <div class="arctic-init-icon-box">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="arctic-init-title">INTERACT Terrestrial Station Consortium</h3>
+            <p class="arctic-init-text">
+              A circumpolar alliance of 89 terrestrial research stations spanning Scandinavia, Greenland, North America, and Russia, coordinating trans-national access, sensor interoperability, and field safety.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         9. EXPLORE ARCTIC RESEARCH RESOURCES (CTA CARD)
+         ================================================================ -->
+    <section class="arctic-cta-card mb-12" aria-label="Explore Arctic Resources">
+      <div class="arctic-cta-header">
+        <svg class="arctic-cta-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <h2 class="arctic-cta-title">Explore Arctic Research Resources</h2>
+      </div>
+
+      <p class="arctic-cta-desc">
+        Access peer-reviewed research papers, verified observational datasets, field guides, and scientific publications focused on the Arctic region.
+      </p>
+
+      <a href="{% url 'repository:list' %}?q=arctic" class="arctic-cta-btn">
+        <span>Go to Full Repository</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </section>
+  </div>
+</div>
+{% endblock %}

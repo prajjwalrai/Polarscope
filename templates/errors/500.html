@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}500 — Telemetry Interruption — Integrated Polar Science{% endblock %}
+
+{% block content %}
+<div class="py-24 px-4 sm:px-6 text-center max-w-lg mx-auto">
+  <div class="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto mb-4">
+    <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+  </div>
+  <span class="tag tag-red text-[0.6875rem] font-bold uppercase mb-2" style="background-color: rgba(239, 68, 68, 0.15); color: #ef4444; border-color: rgba(239, 68, 68, 0.3);">Internal Server Error 500</span>
+  <h1 class="text-3xl sm:text-4xl font-bold text-heading tracking-tight mt-2">Telemetry Interruption</h1>
+  <p class="text-secondary text-sm mt-3 leading-relaxed">
+    An unexpected server anomaly occurred while querying the database. Our station diagnostics team has been alerted.
+  </p>
+  <div class="mt-8 flex items-center justify-center space-x-3">
+    <a href="/" class="btn btn-primary text-xs">Return to Home</a>
+  </div>
+</div>
+{% endblock %}

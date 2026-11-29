@@ -1,0 +1,85 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Manage Articles — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+    <div>
+      <h2 class="text-xl font-serif text-ink font-medium">Science Articles & Editorial Dispatches</h2>
+      <p class="text-xs text-muted mt-0.5">Cataloged articles: {{ total }} documents</p>
+    </div>
+    <a href="{% url 'dashboard:article_create' %}" class="btn btn-primary btn-sm">
+      <i data-lucide="plus" class="w-4 h-4"></i>
+      <span>Write Article</span>
+    </a>
+  </div>
+
+  <!-- Search & Filters -->
+  <form method="GET" class="flex flex-col sm:flex-row gap-2 text-xs">
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-3 text-muted"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search articles..."
+        class="form-input pl-8 py-2 text-xs">
+    </div>
+    <select name="status" class="form-input form-select py-2 text-xs w-auto">
+      <option value="">All Statuses</option>
+      <option value="published" {% if selected_status == 'published' %}selected{% endif %}>Published</option>
+      <option value="draft" {% if selected_status == 'draft' %}selected{% endif %}>Draft</option>
+      <option value="archived" {% if selected_status == 'archived' %}selected{% endif %}>Archived</option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  </form>
+
+  <!-- Articles Table -->
+  <div class="card overflow-hidden">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in articles %}
+        <tr>
+          <td>
+            <a href="{% url 'dashboard:article_edit' a.id %}" class="font-medium text-ink hover:text-teal">{{ a.title }}</a>
+            {% if a.summary %}
+            <p class="text-2xs text-muted mt-0.5 line-clamp-1">{{ a.summary }}</p>
+            {% endif %}
+          </td>
+          <td class="font-mono text-2xs text-slate">
+            {{ a.author|default:"Polar Editorial Staff" }}
+          </td>
+          <td>
+            <span class="tag {% if a.status == 'published' %}tag-green{% else %}tag-amber{% endif %}">
+              {{ a.status }}
+            </span>
+          </td>
+          <td class="font-mono text-2xs text-muted">
+            {{ a.updated_at|default:a.created_at }}
+          </td>
+          <td class="text-right space-x-2 text-xs">
+            <a href="{% url 'dashboard:article_edit' a.id %}" class="text-teal hover:underline">Edit</a>
+            <form method="POST" action="{% url 'dashboard:article_delete' a.id %}" class="inline" onsubmit="return confirm('Delete this article permanently?');">
+              {% csrf_token %}
+              <button type="submit" class="text-red hover:underline cursor-pointer">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="py-8 text-center text-muted font-mono">No articles cataloged yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "components/pagination.html" with current_page=current_page total_pages=total_pages base_url=request.path query_params=request.GET %}
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — Integrated Polar Science{% endblock %}
+{% block meta_description %}{{ article.summary|default:article.title }}{% endblock %}
+
+{% block content %}
+<article class="max-w-reading mx-auto px-4 sm:px-6 py-10 md:py-14">
+  
+  <div class="flex items-center justify-between text-xs font-semibold mb-8 pb-4 border-b border-border">
+    <a href="{% url 'outreach:explore_index' %}" class="link-accent inline-flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>Back to Domains</span>
+    </a>
+    {% if category %}
+    <span class="tag tag-blue">{{ category.name }}</span>
+    {% endif %}
+  </div>
+
+  <header class="mb-10 text-center">
+    {% if article.tag %}
+    <span class="tag tag-blue mb-3 inline-block font-semibold uppercase">{{ article.tag }}</span>
+    {% endif %}
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-heading leading-[1.2] tracking-tight">
+      {{ article.title }}
+    </h1>
+    {% if article.summary %}
+    <p class="text-base sm:text-lg text-secondary mt-4 max-w-xl mx-auto leading-relaxed">
+      {{ article.summary }}
+    </p>
+    {% endif %}
+    <div class="mt-6 pt-5 border-t border-border flex flex-wrap items-center justify-center gap-3 meta-text">
+      <span>By <strong class="text-heading font-sans">{{ article.author|default:"Polar Science Editorial Staff" }}</strong></span>
+      <span>·</span>
+      <span>{{ article.published_at|default:"Recent" }}</span>
+      {% if article.reading_time %}
+      <span>·</span>
+      <span>{{ article.reading_time }} min read</span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if article.cover_image %}
+  <div class="mb-10 rounded-2xl overflow-hidden border border-border shadow-sm">
+    <img src="{{ article.cover_image }}" alt="{{ article.title }}" class="w-full h-auto object-cover max-h-[460px]">
+    {% if article.cover_caption %}
+    <p class="text-xs text-tertiary p-3 bg-cream text-center font-mono">{{ article.cover_caption }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="article-body font-sans">
+    {{ article.body|linebreaks }}
+  </div>
+
+  {% if related_articles %}
+  <div class="mt-14 pt-8 border-t border-border">
+    <h3 class="text-xl font-bold text-heading mb-5">Related Research Articles</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for rel in related_articles %}
+      <div class="card p-5 rounded-xl hover:border-stone transition">
+        <span class="meta-text block mb-1">{{ rel.published_at|default:"Recent" }}</span>
+        <h4 class="text-sm font-bold text-heading leading-snug">
+          <a href="{% url 'outreach:article_detail' rel.id %}" class="hover:text-accent transition">{{ rel.title }}</a>
+        </h4>
+        <p class="text-xs text-tertiary mt-2 line-clamp-2 leading-relaxed">{{ rel.summary }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

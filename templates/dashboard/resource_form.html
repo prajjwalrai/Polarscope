@@ -1,0 +1,107 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}{% if editing %}Edit Resource{% else %}Upload New Resource{% endif %} — Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-3xl space-y-6">
+  <div class="flex items-center space-x-2 text-xs font-mono text-teal">
+    <a href="{% url 'dashboard:resources_list' %}" class="hover:underline">&larr; Back to Resources</a>
+  </div>
+
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">{% if editing %}Edit Resource{% else %}Upload Scientific Resource{% endif %}</h2>
+    <p class="text-xs text-muted mt-0.5">Catalog scientific papers, observations, and field protocols into the repository.</p>
+  </div>
+
+  {% if errors %}
+  <div class="flash flash-error">
+    {% for field, err in errors.items %}
+    <div><strong>{{ field }}:</strong> {{ err }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="form-label">Resource Title *</label>
+      <input type="text" name="title" value="{{ resource.title|default:'' }}" required
+        class="form-input"
+        placeholder="e.g. McMurdo Dry Valleys Long-Term Ecological Meteorological Record (1993–2024)">
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Resource Type *</label>
+        <select name="resource_type" class="form-input form-select">
+          <option value="dataset" {% if resource.resource_type == 'dataset' %}selected{% endif %}>Dataset</option>
+          <option value="publication" {% if resource.resource_type == 'publication' %}selected{% endif %}>Publication / Paper</option>
+          <option value="report" {% if resource.resource_type == 'report' %}selected{% endif %}>Technical Report</option>
+          <option value="protocol" {% if resource.resource_type == 'protocol' %}selected{% endif %}>Field Protocol</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label">Research Category</label>
+        <select name="category_id" class="form-input form-select">
+          <option value="">None / General</option>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if resource.category_id|stringformat:"s" == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Authors & Collaborators</label>
+      <input type="text" name="authors" value="{{ resource.authors|default:'' }}"
+        class="form-input"
+        placeholder="e.g. Dr. A. Mercer, Polar Ecological Group">
+    </div>
+
+    <div>
+      <label class="form-label">Abstract / Summary</label>
+      <textarea name="abstract" rows="4"
+        class="form-input"
+        placeholder="Provide a comprehensive abstract summarizing methodology, instrument deployment, and observations...">{{ resource.abstract|default:'' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Digital Object Identifier (DOI)</label>
+        <input type="text" name="doi" value="{{ resource.doi|default:'' }}"
+          class="form-input font-mono text-xs"
+          placeholder="10.1029/2024GL099882">
+      </div>
+
+      <div>
+        <label class="form-label">Publication Status</label>
+        <select name="status" class="form-input form-select">
+          <option value="draft" {% if resource.status == 'draft' %}selected{% endif %}>Draft (Internal Only)</option>
+          <option value="published" {% if resource.status == 'published' %}selected{% endif %}>Published (Live in Repository)</option>
+          <option value="archived" {% if resource.status == 'archived' %}selected{% endif %}>Archived</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Upload Data / PDF Package</label>
+      <input type="file" name="file"
+        class="form-input text-xs file:mr-3 file:py-1 file:px-2 file:rounded file:border file:border-border file:text-xs file:bg-cream file:text-ink">
+      {% if resource.file_path %}
+      <p class="text-2xs text-muted mt-1 font-mono">Current file: {{ resource.file_path }}</p>
+      {% endif %}
+    </div>
+
+    <div class="pt-4 border-t border-border flex items-center space-x-3">
+      <button type="submit" class="btn btn-primary">
+        {% if editing %}Update Resource{% else %}Publish Resource{% endif %}
+      </button>
+      <a href="{% url 'dashboard:resources_list' %}" class="btn btn-outline">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

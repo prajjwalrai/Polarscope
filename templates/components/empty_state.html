@@ -1,0 +1,15 @@
+<!-- Empty state component
+     Usage: {% include "components/empty_state.html" with icon="file-text" title="No resources found" description="Try adjusting your search or filters." %}
+-->
+<div class="empty-state">
+  {% if icon %}
+    <i data-lucide="{{ icon }}" class="w-12 h-12 mx-auto mb-4 text-tertiary opacity-40"></i>
+  {% endif %}
+  <h3 class="font-sans text-base font-semibold text-heading mb-1">{{ title|default:"Nothing here yet" }}</h3>
+  {% if description %}
+    <p class="text-sm text-secondary max-w-sm mx-auto">{{ description }}</p>
+  {% endif %}
+  {% if action_url %}
+    <a href="{{ action_url }}" class="btn btn-secondary btn-sm mt-4">{{ action_label|default:"Go back" }}</a>
+  {% endif %}
+</div>

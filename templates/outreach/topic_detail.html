@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ topic_config.name|default:topic.name }} — Integrated Polar Science{% endblock %}
+{% block meta_description %}{{ topic_config.hero_desc|default:topic.description }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/arctic-research.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="arctic-page-wrapper">
+
+  <!-- ================================================================
+       1. TOP PANORAMIC HERO BANNER
+       ================================================================ -->
+  <section class="arctic-hero-banner" style="background-image: linear-gradient(90deg, rgba(6, 26, 51, 0.97) 0%, rgba(7, 33, 64, 0.92) 28%, rgba(8, 42, 82, 0.68) 50%, rgba(8, 42, 82, 0.15) 75%, rgba(8, 42, 82, 0.0) 100%), url('{% static topic_config.hero_image %}');" aria-label="{{ topic_config.name|default:topic.name }} Header">
+    <div class="arctic-hero-container">
+      
+      <!-- Breadcrumb Link -->
+      <a href="{% url 'outreach:explore_index' %}" class="arctic-breadcrumb">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Explore</span>
+        <span class="opacity-60">/</span>
+        <span>{{ topic_config.name|default:topic.name }}</span>
+      </a>
+
+      <!-- Title -->
+      <h1 class="arctic-hero-title">{{ topic_config.title_prefix }} <span class="arctic-gradient-text">{{ topic_config.title_highlight }}</span></h1>
+
+      <!-- Subtitle -->
+      <p class="arctic-hero-desc">
+        {{ topic_config.hero_desc|default:topic.description }}
+      </p>
+
+      <!-- Action Button -->
+      <div class="arctic-hero-btn-row">
+        <a href="#resources" class="arctic-hero-btn-primary">
+          <span>Explore Resources</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       MAIN BODY CONTENT CONTAINER
+       ================================================================ -->
+  <div class="arctic-content-container">
+
+    <!-- ================================================================
+         2. ABOUT TOPIC & AT A GLANCE (2-COL)
+         ================================================================ -->
+    <section class="arctic-about-grid" aria-label="About and Key Stats">
+      
+      <!-- Left: About Topic -->
+      <div>
+        <div class="arctic-about-heading-wrap">
+          <div class="arctic-about-accent-bar"></div>
+          <h2 class="arctic-section-title">{{ topic_config.about_heading }}</h2>
+        </div>
+        <p class="arctic-about-text">
+          {{ topic_config.about_text }}
+        </p>
+      </div>
+
+      <!-- Right: At a Glance Card -->
+      <div class="arctic-glance-card">
+        <div class="arctic-glance-header">
+          <svg class="arctic-glance-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+          </svg>
+          <h3 class="arctic-glance-title">At a Glance</h3>
+        </div>
+
+        <div class="arctic-glance-grid">
+          {% for m in topic_config.glance_metrics %}
+          <div class="arctic-glance-item">
+            {% if m.icon == 'temp' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+            </svg>
+            {% elif m.icon == 'sun' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            {% elif m.icon == 'trend' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            {% elif m.icon == 'cloud' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+            {% elif m.icon == 'waves' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+            {% elif m.icon == 'mountain' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+            </svg>
+            {% elif m.icon == 'shield' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            {% elif m.icon == 'compass' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            {% elif m.icon == 'anchor' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"></circle>
+              <line x1="12" y1="22" x2="12" y2="8"></line>
+              <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+            </svg>
+            {% elif m.icon == 'leaf' %}
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            {% else %}
+            <!-- Default layers / polygon icon -->
+            <svg class="arctic-glance-metric-icon w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            {% endif %}
+            <div>
+              <div class="arctic-glance-val">{{ m.val }}</div>
+              <div class="arctic-glance-lbl">{{ m.lbl }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         3. MAJOR RESEARCH AREAS (4 FEATURE CARDS)
+         ================================================================ -->
+    <section aria-label="Major Research Areas">
+      <div class="arctic-areas-header">
+        <h2 class="arctic-section-title">Major Research Areas</h2>
+        <a href="{% url 'outreach:explore_index' %}" class="arctic-areas-link">
+          <span>In-Depth Overview</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="arctic-areas-grid">
+        {% for a in topic_config.major_areas %}
+        <div class="arctic-area-card cursor-pointer" onclick="window.location.href='{% url 'repository:list' %}?q={{ a.title|urlencode }}';" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ') { window.location.href='{% url 'repository:list' %}?q={{ a.title|urlencode }}'; event.preventDefault(); }">
+          <div class="arctic-area-badge {% if a.badge == 'green' %}arctic-area-badge-green{% elif a.badge == 'purple' %}arctic-area-badge-purple{% else %}arctic-area-badge-blue{% endif %}">
+            {% if a.icon == 'snowflake' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <path d="m20 16-4-4 4-4"></path>
+              <path d="m4 8 4 4-4 4"></path>
+              <path d="m16 4-4 4-4-4"></path>
+              <path d="m8 20 4-4 4 4"></path>
+            </svg>
+            {% elif a.icon == 'leaf' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            {% elif a.icon == 'mountain' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+            </svg>
+            {% elif a.icon == 'waves' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+            {% elif a.icon == 'cloud' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+            {% elif a.icon == 'shield' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            {% elif a.icon == 'compass' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            {% elif a.icon == 'anchor' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"></circle>
+              <line x1="12" y1="22" x2="12" y2="8"></line>
+              <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+            </svg>
+            {% elif a.icon == 'telescope' %}
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m4.93 4.93 4.24 4.24"></path>
+              <path d="m14.83 9.17 4.24-4.24"></path>
+              <path d="m14.83 14.83 4.24 4.24"></path>
+              <path d="m9.17 14.83-4.24 4.24"></path>
+            </svg>
+            {% else %}
+            <!-- Default layers icon -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            {% endif %}
+          </div>
+          <h3 class="arctic-area-title">{{ a.title }}</h3>
+          <p class="arctic-area-desc">{{ a.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. WHY RESEARCH MATTERS? (PANORAMIC FEATURE BANNER)
+         ================================================================ -->
+    <section class="arctic-matters-banner" aria-label="Why Research Matters">
+      <div class="arctic-matters-grid">
+        
+        <!-- Left: Statement -->
+        <div>
+          <h2 class="arctic-matters-title">{{ topic_config.matters_title_prefix }} <span class="arctic-gradient-text">{{ topic_config.matters_title_highlight }}</span></h2>
+          <p class="arctic-matters-desc">
+            {{ topic_config.matters_desc }}
+          </p>
+        </div>
+
+        <!-- Right: 3 Key Pillars -->
+        <div class="arctic-matters-pillars">
+          {% for p in topic_config.matters_pillars %}
+          <div class="arctic-pillar-item">
+            {% if p.icon == 'waves' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
+            </svg>
+            {% elif p.icon == 'leaf' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            {% elif p.icon == 'shield' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            {% elif p.icon == 'compass' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            {% elif p.icon == 'telescope' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m4.93 4.93 4.24 4.24"></path>
+              <path d="m14.83 9.17 4.24-4.24"></path>
+              <path d="m14.83 14.83 4.24 4.24"></path>
+              <path d="m9.17 14.83-4.24 4.24"></path>
+            </svg>
+            {% elif p.icon == 'globe' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            {% elif p.icon == 'trend' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            {% elif p.icon == 'mountain' %}
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+            </svg>
+            {% else %}
+            <!-- Cloud icon -->
+            <svg class="arctic-pillar-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+            {% endif %}
+            <span class="arctic-pillar-label">{{ p.line1 }}<br>{{ p.line2 }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. EXPLORE RESOURCES (CTA CARD)
+         ================================================================ -->
+    <section class="arctic-cta-card" aria-label="Explore Resources">
+      <div class="arctic-cta-header">
+        <svg class="arctic-cta-icon w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <h2 class="arctic-cta-title">{{ topic_config.cta_title }}</h2>
+      </div>
+
+      <p class="arctic-cta-desc">
+        {{ topic_config.cta_desc }}
+      </p>
+
+      <a href="{% url 'repository:list' %}?q={{ topic_config.cta_query|default:'polar' }}" class="arctic-cta-btn">
+        <span>Go to Repository</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    
+  </div>
+</div>
+{% endblock %}
